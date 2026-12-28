@@ -1,0 +1,19 @@
+{#
+	Le bandeau du mode démonstration, en haut de toutes les pages.
+	Dans un compte partagé, il dit lequel, et permet d'en changer ou de quitter la démo.
+#}
+<div class="bandeau-demo">
+	{% if compte_partage(app.user) %}
+		<p><strong>{{ 'Démo : tu es %prenom%.'|trans({'%prenom%': app.user.firstname}) }}</strong> {{ "Tout est effacé chaque nuit. N'écris rien de personnel."|trans }}</p>
+		{% for profil, prenom in autres_profils(app.user) %}
+			<form method="post" action="{{ path('app_demo') }}">
+				<input type="hidden" name="_token" value="{{ csrf_token('demo') }}">
+				<input type="hidden" name="profil" value="{{ profil }}">
+				<button>{{ 'Passer à %prenom%'|trans({'%prenom%': prenom}) }}</button>
+			</form>
+		{% endfor %}
+		<a href="{{ path('app_logout') }}">{{ 'Quitter la démo'|trans }}</a>
+	{% else %}
+		<p><strong>{{ 'Site de démonstration'|trans }}.</strong> {{ "Tout est inventé et remis à zéro chaque nuit. N'écris rien de personnel."|trans }}</p>
+	{% endif %}
+</div>

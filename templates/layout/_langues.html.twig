@@ -4,7 +4,7 @@
 	Chaque lien recharge la même page avec ?lang=... en plus (voir src/EventListener/LangueListener.php).
 #}
 {% set actuelle = app.request.locale %}
-<details class="langues">
+<details class="deroulant langues">
 	<summary aria-label="{{ 'Langue'|trans }} : {{ langues()[actuelle] }}">
 		{{ include('layout/_icone.html.twig', {nom: 'globe', taille: 22}) }} {{ actuelle|upper }}
 	</summary>

@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Annonce;
 use App\Entity\Category;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
@@ -101,6 +102,25 @@ class AnnonceRepository extends ServiceEntityRepository
             // les likes ne sont pas chargés ici : avec eux, une annonce occupe plusieurs
             // lignes du résultat SQL, et la limite compterait mal
             ->setMaxResults($nombre)
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Les annonces aimées par un membre, les plus récentes d'abord.
+     *
+     * @return Annonce[]
+     */
+    public function favoris(User $membre): array
+    {
+        return $this->createQueryBuilder('a')
+            ->addSelect('c', 'u')
+            ->join('a.category', 'c')
+            ->join('a.user', 'u')
+            // MEMBER OF : le membre est dans la liste des likes de l'annonce
+            ->where(':membre MEMBER OF a.likes')
+            ->setParameter('membre', $membre)
+            ->orderBy('a.id', 'DESC')
             ->getQuery()
             ->getResult();
     }

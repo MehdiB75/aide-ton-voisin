@@ -1,0 +1,21 @@
+{# "Mes favoris" : les annonces que le membre aime. Variable envoyée par AccountController::favoris : annonces. #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Mes favoris'|trans }} - Aide ton voisin{% endblock %}
+
+{% block content %}
+	<h1 class="mb-4">{{ 'Mes favoris'|trans }}</h1>
+	{% if annonces %}
+		<div class="cartes">
+			{# un second clic sur le cœur retire l'annonce : elle disparaît à la prochaine visite, pas tout de suite #}
+			{% for annonce in annonces %}
+				{{ include('annonce/_carte.html.twig') }}
+			{% endfor %}
+		</div>
+	{% else %}
+		<div class="vide">
+			<p>{{ "Tu n'as pas encore de favoris. Clique sur le cœur d'une annonce pour la retrouver ici."|trans }}</p>
+			<p><a class="btn btn-primary" href="{{ path('app_annonce_index') }}">{{ 'Les annonces'|trans }}</a></p>
+		</div>
+	{% endif %}
+{% endblock %}

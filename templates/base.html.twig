@@ -65,9 +65,7 @@
 		<a class="evitement" href="#contenu">{{ 'Aller au contenu'|trans }}</a>
 
 		{# le bandeau du mode démonstration, absent d'un site normal #}
-		{% if demo_active() %}
-			<p class="bandeau-demo"><strong>{{ 'Site de démonstration'|trans }}.</strong> {{ "Tout est inventé et remis à zéro chaque nuit. N'écris rien de personnel."|trans }}</p>
-		{% endif %}
+		{% if demo_active() %}{{ include('layout/_bandeau_demo.html.twig') }}{% endif %}
 
 		{% block header %}{% include "layout/header.html.twig" %}{% endblock %}
 

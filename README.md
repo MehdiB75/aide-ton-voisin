@@ -9,7 +9,7 @@ A website where neighbours in Paris help each other for free: lending a drill, l
 ## Features
 
 - Search by keyword, category and district, with a clickable map of Paris
-- Listings with photos and likes
+- Listings with photos and likes, and a page with your favourites
 - Private messages between members, so that no email address is ever shown
 - Sign-up with an email address, or with Google if you add your own keys
 - Optional demo mode: one click to try the site without signing up, with the data reset every night

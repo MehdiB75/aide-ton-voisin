@@ -43,13 +43,13 @@ Le site est sur http://localhost:8000. Comptes de démonstration, mot de passe `
 
 ## Le bouton « Essayer la démo »
 
-Il permet aux recruteurs de tester le site sans s'inscrire : un clic les connecte au compte de Farid, partagé entre tous les visiteurs. Il est éteint par défaut. Pour l'allumer, ajouter dans `.env.local` :
+Il permet aux recruteurs de tester le site sans s'inscrire : un clic les connecte au compte de Farid, partagé entre tous les visiteurs. Le bandeau en haut de page permet ensuite de passer à Suzanne, qui a échangé avec Farid : on voit la même conversation des deux côtés. Il est éteint par défaut. Pour l'allumer, ajouter dans `.env.local` :
 
 ```
 DEMO_ACTIVE=1
 ```
 
-puis lancer `php bin/console cache:clear`. Le bouton apparaît sur l'accueil et la page de connexion, avec un bandeau « Site de démonstration » en haut de chaque page. Le mot de passe du compte partagé ne peut pas être changé.
+puis lancer `php bin/console cache:clear`. Le bouton apparaît sur l'accueil et la page de connexion, avec un bandeau « Site de démonstration » en haut de chaque page. Le mot de passe des comptes partagés ne peut pas être changé.
 
 Sur le site en ligne, dans cet ordre :
 
@@ -65,9 +65,10 @@ Sur le site en ligne, dans cet ordre :
 
 | Fichier | Rôle |
 | --- | --- |
-| `src/Service/Demo.php` | dit si la démo est allumée, et quel compte est partagé |
+| `src/Service/Demo.php` | dit si la démo est allumée, et quels comptes sont partagés (liste `PROFILS`) |
 | `src/Controller/DemoController.php` | connecte le visiteur quand il clique |
 | `templates/layout/_demo.html.twig` | le bouton |
+| `templates/layout/_bandeau_demo.html.twig` | le bandeau |
 | `src/Command/DonneesDemoCommand.php` | les données fictives et la remise à zéro |
 
 ## Mettre à jour un site déjà installé
@@ -110,7 +111,7 @@ La base de test, `voisins_test`, est effacée à chaque lancement. La base du si
 **Nouveau**
 - Recherche par mots, par arrondissement et par catégorie (`AnnonceRepository::search`), avec la carte de Paris (`templates/layout/_plan.html.twig`).
 - Messagerie entre membres, seul moyen de contacter l'auteur d'une annonce : aucun e-mail n'est affiché, avec le nombre de messages non lus dans le menu. Un nouveau message apparaît au chargement d'une page, pas en direct.
-- Likes sur les annonces des autres membres.
+- Likes sur les annonces des autres membres, à retrouver dans « Mes favoris ».
 - Photo de profil et photo d'annonce, rangées dans `public/uploads` (ignoré par Git). Penser à sauvegarder ce dossier avec la base de données.
 - Flèche pour remonter en haut de page (`public/assets/js/app.js`).
 - Logo redessiné : les deux mains d'origine, simplifiées (`logo.svg`), et une version pour l'onglet (`favicon.svg`), dans `public/assets/img`.
@@ -120,7 +121,7 @@ La base de test, `voisins_test`, est effacée à chaque lancement. La base du si
 - Menu en bas de l'écran sur téléphone (`templates/layout/_menu_mobile.html.twig`).
 - Une annonce sans photo affiche l'illustration de sa catégorie.
 - Site et administration en quatre langues, page de mentions légales, pages d'erreur.
-- Commande de données fictives et 54 tests automatisés.
+- Commande de données fictives et 57 tests automatisés.
 
 **Supprimé, car inutilisé ou en double**
 - `AdminController` et `CategoryType` (remplacés par EasyAdmin), `UserController`, `Annonce1Type`, les modèles Twig liés et les fichiers Docker.
@@ -192,6 +193,7 @@ Le site existe en anglais, espagnol, catalan et français. Il s'ouvre dans la la
 | une couleur, partout à la fois | `public/assets/css/voisins.css`, partie 1 (`:root`) |
 | la taille ou la place d'un élément | `public/assets/css/voisins.css` : le sommaire est en haut du fichier |
 | le menu, le pied de page | `templates/layout/` |
+| le menu sous la photo de profil | `templates/layout/_menu_profil.html.twig` |
 | la page d'accueil | `templates/home/index.html.twig` |
 | la carte d'une annonce | `templates/annonce/_carte.html.twig` |
 | l'icône ou l'illustration d'une catégorie | `src/Twig/AppExtension.php`, liste `CATEGORIES` |

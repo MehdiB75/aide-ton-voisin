@@ -60,6 +60,7 @@ class AppExtension extends AbstractExtension
             // le mode démonstration (voir src/Service/Demo.php)
             new TwigFunction('demo_active', [$this->demo, 'estActive']),
             new TwigFunction('compte_partage', [$this->demo, 'estComptePartage']),
+            new TwigFunction('autres_profils', [$this->demo, 'autresProfils']),
             new TwigFunction('icone_categorie', [$this, 'iconeCategorie']),
             new TwigFunction('image_categorie', [$this, 'imageCategorie']),
             // "Paris 18e" dans la langue de la page, ou seulement les lettres après le numéro

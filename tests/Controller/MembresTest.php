@@ -57,6 +57,35 @@ class MembresTest extends WebTestCase
         $em->clear(); // comme sur le site : chaque page relit la base
     }
 
+    public function testMesFavorisMontreSeulementCeQueJAime(): void
+    {
+        $page = '/mon-compte/favoris';
+        $this->client->request('GET', $page);
+        $this->assertResponseRedirects('/connexion');
+
+        $this->connecter('voisin');
+        $this->client->request('GET', $page);
+        $this->assertSelectorExists('.vide');
+
+        $this->client->request('GET', '/annonce/'.$this->annonce);
+        $this->client->submit($this->client->getCrawler()->filter('.form-like')->form());
+        $this->client->request('GET', $page);
+        $this->assertSelectorTextContains('.carte', 'Footing');
+        $this->assertSelectorExists('.like[aria-pressed="true"]');
+
+        // les favoris d'un membre ne sont pas ceux d'un autre
+        $this->connecter('curieux');
+        $this->client->request('GET', $page);
+        $this->assertSelectorNotExists('.carte');
+
+        // un second clic sur le cœur, depuis la page, retire le favori
+        $this->connecter('voisin');
+        $this->client->request('GET', $page);
+        $this->client->submit($this->client->getCrawler()->filter('.form-like')->form());
+        $this->client->request('GET', $page);
+        $this->assertSelectorNotExists('.carte');
+    }
+
     public function testDeuxMembresSEcriventEtLesAutresNeVoientRien(): void
     {
         $this->client->request('GET', '/messages');

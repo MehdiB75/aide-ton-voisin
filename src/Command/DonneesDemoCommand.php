@@ -136,6 +136,7 @@ class DonneesDemoCommand extends Command
         ['Farid', 'Bruno', 'Faire son pain à la maison', 'Salut Bruno, il te reste du levain ? J\'aimerais me lancer ce week-end.', true, 27],
         ['Bruno', 'Farid', 'Faire son pain à la maison', 'Oui, je t\'en garde un pot. Passe samedi matin, je te montre comment le nourrir.', false, 3],
         ['Léa', 'Farid', 'Premiers pas en musculation', 'Bonjour, je n\'ai jamais touché un haltère. Est-ce que vous prenez aussi les vrais débutants ?', false, 2],
+        ['Thomas', 'Suzanne', 'Rempoter vos plantes de balcon', 'Bonjour Suzanne, il vous reste des boutures de menthe ? Je peux passer demain soir.', false, 4],
         ['Hugo', 'Fatou', 'Atelier cuisine sénégalaise', 'Bonjour Fatou, il reste une place pour le prochain mafé ? J\'apporte les légumes.', false, 5],
     ];
 

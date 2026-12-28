@@ -169,15 +169,24 @@ a:hover { color: var(--noir); }
 .marque { display: inline-flex; align-items: center; gap: .6rem; color: var(--noir); font-weight: 700; font-size: 1.2rem; text-decoration: none; white-space: nowrap; }
 .menu, .entete-actions { display: none; }                   /* sur téléphone : voir .menu-mobile */
 
+/* les menus qui se déroulent sous un bouton : langues et profil */
+.deroulant { position: relative; }
+.deroulant summary { list-style: none; cursor: pointer; }
+.deroulant summary::-webkit-details-marker { display: none; }  /* pas de petit triangle, Safari compris */
+.deroulant ul { position: absolute; right: 0; top: calc(100% + .35rem); z-index: 14; min-width: 10rem; margin: 0; padding: .4rem; list-style: none; background: #fff; border-radius: .9rem; box-shadow: var(--ombre-forte); }
+.deroulant a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem; border-radius: .6rem; color: var(--noir); text-decoration: none; }
+.deroulant a:hover { background: var(--peche-pale); }
+
 /* le menu des langues : à droite du logo sur téléphone, après le menu sur ordinateur */
-.langues { position: relative; margin-left: auto; }
-.langues summary { display: flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: 0 .6rem; border-radius: 1.4rem; color: var(--noir); font-size: 1rem; font-weight: 500; list-style: none; cursor: pointer; }
-.langues summary::-webkit-details-marker { display: none; }  /* pas de petit triangle, Safari compris */
+.langues { margin-left: auto; }
+.langues summary { display: flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: 0 .6rem; border-radius: 1.4rem; color: var(--noir); font-size: 1rem; font-weight: 500; }
 .langues summary:hover { background: var(--peche-clair); }
-.langues ul { position: absolute; right: 0; top: calc(100% + .35rem); z-index: 14; min-width: 10rem; margin: 0; padding: .4rem; list-style: none; background: #fff; border-radius: .9rem; box-shadow: var(--ombre-forte); }
-.langues a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem; border-radius: .6rem; color: var(--noir); text-decoration: none; }
-.langues a:hover { background: var(--peche-pale); }
 .langues a[aria-current] { background: var(--peche-clair); font-weight: 600; }
+
+/* le menu du profil : le nom en haut, la déconnexion à part en bas */
+.menu-profil ul { min-width: 15rem; }
+.menu-profil .qui { padding: .6rem .9rem; color: var(--noir); font-weight: 600; white-space: normal; overflow-wrap: anywhere; }
+.menu-profil .sortie { margin-top: .4rem; padding-top: .4rem; border-top: 1px solid var(--trait); }
 
 /* le menu du téléphone : fixé en bas, cinq colonnes égales (flex: 1) */
 .menu-mobile { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: flex; padding: 4px 6px calc(4px + var(--bas)); background: #fff; box-shadow: 0 -1px 0 var(--trait), 0 -8px 24px rgba(90, 45, 30, .08); }
@@ -209,7 +218,11 @@ body:has(.sf-toolbarreset:not([style*="none"])) .bouton-carte { bottom: 8.75rem;
 .pied li a:hover { color: #fff; }
 
 /* Mode démonstration : le bandeau en haut de chaque page, et le bouton "Essayer la démo" */
-.bandeau-demo { margin: 0; padding: .5rem 15px; background: var(--brun); color: #fff; font-size: .875rem; line-height: 1.4; text-align: center; }
+.bandeau-demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 1.25rem; padding: .5rem 15px; background: var(--brun); color: #fff; font-size: .875rem; line-height: 1.4; text-align: center; }
+.bandeau-demo p, .bandeau-demo form { margin: 0; }
+.bandeau-demo a, .bandeau-demo button { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0; border: 0; background: none; color: #fff; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.bandeau-demo a:hover, .bandeau-demo button:hover { color: var(--peche); }
+.bandeau-demo a:focus-visible, .bandeau-demo button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .demo { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: 0; }
 .demo .btn-noir:hover { background: var(--brun); color: #fff; }
 .formulaire .demo { margin: 1.5rem 0; }
@@ -452,7 +465,7 @@ button.like:hover { background: var(--peche-clair); }
     .menu a:hover, .menu a[aria-current], .lien-simple:hover, .lien-simple[aria-current] { box-shadow: inset 0 -3px 0 var(--ciel); }
     .menu a[aria-current] { font-weight: 600; }
     .rond { position: relative; display: flex; align-items: center; justify-content: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; color: var(--noir); text-decoration: none; }
-    .rond:hover { background: var(--peche-clair); }
+    .rond:hover, .deroulant[open] .rond { background: var(--peche-clair); }
     .rond .pastille { position: absolute; top: 0; right: 0; }
 
     .menu-mobile, .bouton-carte { display: none; }

@@ -3,7 +3,7 @@
 //
 // Sommaire : 1. flèche "haut de page"  2. j'aime  3. voir plus d'annonces
 //            4. bouton "Carte" du téléphone  5. catégorie choisie
-//            6. application  7. menu des langues
+//            6. application  7. menus déroulants
 
 
 // ---------- 1. La flèche "haut de page" ----------
@@ -127,21 +127,19 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 }
 
 
-// ---------- 7. Le menu des langues ----------
-// La liste s'ouvre sans JavaScript. Ici, on la ferme avec Échap ou en cliquant ailleurs.
+// ---------- 7. Les menus des langues et du profil ----------
+// Ils s'ouvrent sans JavaScript. Ici, on les ferme avec Échap, en cliquant ailleurs ou en choisissant un lien.
 
-var langues = document.querySelector('.langues');
-
-if (langues) {
+document.querySelectorAll('.deroulant').forEach(function (menu) {
     document.addEventListener('click', function (event) {
-        if (!langues.contains(event.target)) {
-            langues.open = false;
+        if (!menu.contains(event.target) || event.target.closest('a')) {
+            menu.open = false;
         }
     });
-    langues.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && langues.open) {
-            langues.open = false;
-            langues.querySelector('summary').focus();
+    menu.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && menu.open) {
+            menu.open = false;
+            menu.querySelector('summary').focus();
         }
     });
-}
+});

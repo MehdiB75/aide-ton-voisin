@@ -1,0 +1,24 @@
+{#
+	Le menu du membre connecté : on clique sur sa photo, dans l'en-tête sur ordinateur.
+	details et summary, comme pour les langues : la liste s'ouvre sans JavaScript.
+	Pour ajouter une entrée, copier une ligne <li>. Sur téléphone, tout est dans la page "Mon compte".
+#}
+<details class="deroulant menu-profil">
+	<summary class="rond" aria-label="{{ 'Mon compte'|trans }}, {{ app.user.firstname }}">{{ include('layout/_avatar.html.twig', {membre: app.user}) }}</summary>
+	<ul>
+		{# le nom rappelle avec quel compte on est connecté #}
+		<li class="qui">{{ app.user }}</li>
+		<li><a href="{{ path('app_account') }}">{{ 'Mon compte'|trans }}</a></li>
+		<li><a href="{{ path('app_account') }}#mes-annonces">{{ 'Mes annonces'|trans }}</a></li>
+		<li><a href="{{ path('app_account_favoris') }}">{{ 'Mes favoris'|trans }}</a></li>
+		{# le compte de la démo est partagé : son mot de passe ne change pas #}
+		{% if not compte_partage(app.user) %}
+			<li><a href="{{ path('app_account_password') }}">{{ (app.user.password ? 'Modifier mon mot de passe' : 'Choisir mon mot de passe')|trans }}</a></li>
+		{% endif %}
+		{# visible seulement par les administrateurs #}
+		{% if is_granted('ROLE_ADMIN') %}
+			<li><a href="{{ path('admin') }}">{{ 'Administration'|trans }}</a></li>
+		{% endif %}
+		<li class="sortie"><a href="{{ path('app_logout') }}">{{ 'Me déconnecter'|trans }}</a></li>
+	</ul>
+</details>

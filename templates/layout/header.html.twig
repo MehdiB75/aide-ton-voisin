@@ -33,7 +33,7 @@
 					{{ include('layout/_icone.html.twig', {nom: 'message', taille: 25}) }}
 					{% if non_lus %}<span class="pastille">{{ non_lus }}</span>{% endif %}
 				</a>
-				<a class="rond" href="{{ path('app_account') }}" aria-label="{{ 'Mon compte'|trans }}, {{ app.user.firstname }}">{{ include('layout/_avatar.html.twig', {membre: app.user}) }}</a>
+				{{ include('layout/_menu_profil.html.twig') }}
 				<a class="btn btn-primary" href="{{ path('app_annonce_new') }}">{{ include('layout/_icone.html.twig', {nom: 'plus', taille: 20}) }} {{ 'Publier'|trans }}</a>
 			{% else %}
 				<a class="lien-simple" href="{{ path('app_login') }}" {% if page == 'app_login' %}aria-current="page"{% endif %}>{{ 'Connexion'|trans }}</a>

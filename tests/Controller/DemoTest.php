@@ -6,7 +6,6 @@ use App\Entity\Annonce;
 use App\Entity\Category;
 use App\Entity\Message;
 use App\Entity\User;
-use App\Service\Demo;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\SchemaTool;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
@@ -33,7 +32,7 @@ class DemoTest extends WebTestCase
 
         $sport = (new Category())->setName('Sport');
         $em->persist($sport);
-        foreach (['farid@example.com' => [], 'admin@example.com' => ['ROLE_ADMIN'], 'visiteur@test.fr' => [], 'patron@test.fr' => ['ROLE_ADMIN']] as $email => $roles) {
+        foreach (['farid@example.com' => [], 'suzanne@example.com' => [], 'admin@example.com' => ['ROLE_ADMIN'], 'visiteur@test.fr' => [], 'patron@test.fr' => ['ROLE_ADMIN']] as $email => $roles) {
             $membre = (new User())->setFirstname('Prénom')->setLastname('Nom')->setEmail($email)->setPassword('x')->setRoles($roles);
             $annonce = (new Annonce())->setTitle('De '.$email)->setContent('Texte')->setCategory($sport)->setDistrict(5)->setUser($membre)->setContact($email);
             $em->persist($membre);
@@ -97,11 +96,19 @@ class DemoTest extends WebTestCase
     public function testLeComptePartageGardeSonMotDePasse(): void
     {
         $this->allumer();
-        $this->client->loginUser($this->membre(Demo::EMAIL));
+        $this->client->loginUser($this->membre('farid@example.com'));
         $crawler = $this->client->request('GET', '/mon-compte');
         $this->assertCount(0, $crawler->filter('a[href="/mon-compte/modifier-le-mot-de-passe"]'));
+        $this->assertSelectorTextContains('.menu-profil', 'Me déconnecter');
+        $this->assertSelectorTextNotContains('.menu-profil', 'Administration');
         $this->client->request('GET', '/mon-compte/modifier-le-mot-de-passe');
         $this->assertResponseRedirects('/mon-compte');
+
+
+        // un administrateur a un lien de plus dans le menu du profil
+        $this->client->loginUser($this->membre('patron@test.fr'));
+        $this->client->request('GET', '/');
+        $this->assertSelectorTextContains('.menu-profil', 'Administration');
 
         // les autres membres peuvent toujours le changer
         $this->client->loginUser($this->membre('visiteur@test.fr'));
@@ -109,11 +116,46 @@ class DemoTest extends WebTestCase
         $this->assertResponseIsSuccessful();
     }
 
+    public function testOnPasseDUnProfilALAutre(): void
+    {
+        $this->allumer();
+        $this->client->request('GET', '/');
+        $this->client->submitForm('Essayer la démo');
+        $this->client->followRedirect();
+        $this->assertSelectorTextContains('.bandeau-demo', 'tu es Prénom');
+
+        $this->client->submitForm('Passer à Suzanne');
+        $this->assertResponseRedirects('/messages', 303);
+        $this->client->followRedirect();
+        $this->assertSame('suzanne@example.com', $this->connecte());
+        // son compte est protégé comme celui de Farid
+        $this->client->request('GET', '/mon-compte/modifier-le-mot-de-passe');
+        $this->assertResponseRedirects('/mon-compte');
+        $this->client->followRedirect();
+        $this->client->submitForm('Passer à Farid');
+        $this->assertSame('farid@example.com', $this->connecte());
+    }
+
+    public function testLeBoutonNOuvreQueLesComptesPartages(): void
+    {
+        $this->allumer();
+        // on bricole le formulaire pour viser un administrateur : c'est Farid qui s'ouvre
+        $crawler = $this->client->request('GET', '/');
+        $jeton = $crawler->filter('form.demo [name=_token]')->attr('value');
+        $this->client->request('POST', '/demo', ['_token' => $jeton, 'profil' => 'admin']);
+        $this->assertSame('farid@example.com', $this->connecte());
+
+        // un vrai membre garde son compte
+        $this->client->loginUser($this->membre('visiteur@test.fr'));
+        $this->client->request('POST', '/demo', ['profil' => 'suzanne']);
+        $this->assertSame('visiteur@test.fr', $this->connecte());
+    }
+
     public function testLaRemiseAZeroNeGardeQueLesVraisAdministrateurs(): void
     {
         // démo éteinte : refus, et rien n'est effacé
         $this->assertSame(1, $this->remettreAZero());
-        $this->assertCount(4, $this->em()->getRepository(User::class)->findAll());
+        $this->assertCount(5, $this->em()->getRepository(User::class)->findAll());
 
         $this->allumer();
         $this->assertSame(0, $this->remettreAZero());
@@ -127,13 +169,13 @@ class DemoTest extends WebTestCase
 
         // le mot de passe écrit dans le code n'ouvre pas le compte
         $hasher = static::getContainer()->get('security.user_password_hasher');
-        $this->assertFalse($hasher->isPasswordValid($this->membre(Demo::EMAIL), 'voisins2023'));
+        $this->assertFalse($hasher->isPasswordValid($this->membre('farid@example.com'), 'voisins2023'));
 
         // la relancer donne le même résultat, sans doublon
         $this->assertSame(0, $this->remettreAZero());
         $this->em()->clear();
         $this->assertCount(38, $this->em()->getRepository(Annonce::class)->findAll());
-        $this->assertCount(7, $this->em()->getRepository(Message::class)->findAll());
+        $this->assertCount(8, $this->em()->getRepository(Message::class)->findAll());
     }
 
     public function testNommerAdmin(): void
@@ -142,7 +184,7 @@ class DemoTest extends WebTestCase
         $this->em()->clear();
         $this->assertContains('ROLE_ADMIN', $this->membre('visiteur@test.fr')->getRoles());
         // ni un membre fictif, ni un inconnu
-        $this->assertSame(1, $this->commande('app:nommer-admin', ['email' => Demo::EMAIL]));
+        $this->assertSame(1, $this->commande('app:nommer-admin', ['email' => 'farid@example.com']));
         $this->assertSame(1, $this->commande('app:nommer-admin', ['email' => 'personne@test.fr']));
     }
 
@@ -164,6 +206,15 @@ class DemoTest extends WebTestCase
         $testeur = new CommandTester((new Application($this->client->getKernel()))->find($nom));
 
         return $testeur->execute($options, ['interactive' => false]);
+    }
+
+    // l'e-mail du membre connecté dans le navigateur du test
+    private function connecte(): ?string
+    {
+        $this->client->request('GET', '/');
+        $membre = static::getContainer()->get('security.token_storage')->getToken()->getUser();
+
+        return $membre->getUserIdentifier();
     }
 
     private function membre(string $email): ?User

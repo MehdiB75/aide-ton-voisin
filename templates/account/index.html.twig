@@ -8,6 +8,7 @@
 	<p class="actions">
 		<a class="btn btn-primary" href="{{ path('app_annonce_new') }}">{{ include('layout/_icone.html.twig', {nom: 'plus', taille: 20}) }} {{ 'Publier une annonce'|trans }}</a>
 		<a class="btn btn-outline-primary" href="{{ path('app_message_index') }}">{{ 'Mes messages'|trans }}</a>
+		<a class="btn btn-outline-primary" href="{{ path('app_account_favoris') }}">{{ 'Mes favoris'|trans }}</a>
 		<a class="btn btn-outline-primary" href="{{ path('app_account_photo') }}">{{ (app.user.photo ? 'Changer ma photo' : 'Ajouter ma photo')|trans }}</a>
 		{# le compte de la démo est partagé : ses moyens de connexion ne changent pas #}
 		{% if not compte_partage(app.user) %}
@@ -22,7 +23,7 @@
 		<a class="btn btn-outline-primary" href="{{ path('app_logout') }}">{{ 'Me déconnecter'|trans }}</a>
 	</p>
 
-	<h2 class="mt-5 mb-4">{{ 'Mes annonces'|trans }} ({{ app.user.annonces|length }})</h2>
+	<h2 id="mes-annonces" class="mt-5 mb-4">{{ 'Mes annonces'|trans }} ({{ app.user.annonces|length }})</h2>
 	{% if app.user.annonces|length %}
 		<div class="cartes">
 			{% for annonce in app.user.annonces %}
