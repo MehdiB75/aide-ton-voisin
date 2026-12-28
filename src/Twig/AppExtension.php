@@ -7,6 +7,7 @@ use App\Entity\User;
 use App\EventListener\LangueListener;
 use App\Repository\MessageRepository;
 use App\Service\Arrondissement;
+use App\Service\Demo;
 use App\Service\GoogleConnexion;
 use Symfony\Component\Security\Core\Security;
 use Twig\Extension\AbstractExtension;
@@ -39,13 +40,15 @@ class AppExtension extends AbstractExtension
     private $messageRepository;
     private $google;
     private $arrondissement;
+    private $demo;
 
-    public function __construct(Security $security, MessageRepository $messageRepository, GoogleConnexion $google, Arrondissement $arrondissement)
+    public function __construct(Security $security, MessageRepository $messageRepository, GoogleConnexion $google, Arrondissement $arrondissement, Demo $demo)
     {
         $this->security = $security;
         $this->messageRepository = $messageRepository;
         $this->google = $google;
         $this->arrondissement = $arrondissement;
+        $this->demo = $demo;
     }
 
     public function getFunctions(): array
@@ -54,6 +57,9 @@ class AppExtension extends AbstractExtension
             new TwigFunction('messages_non_lus', [$this, 'messagesNonLus']),
             // la connexion avec Google est-elle réglée dans .env.local ?
             new TwigFunction('google_active', [$this->google, 'estActive']),
+            // le mode démonstration (voir src/Service/Demo.php)
+            new TwigFunction('demo_active', [$this->demo, 'estActive']),
+            new TwigFunction('compte_partage', [$this->demo, 'estComptePartage']),
             new TwigFunction('icone_categorie', [$this, 'iconeCategorie']),
             new TwigFunction('image_categorie', [$this, 'imageCategorie']),
             // "Paris 18e" dans la langue de la page, ou seulement les lettres après le numéro

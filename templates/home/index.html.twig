@@ -30,6 +30,7 @@
 				{# nowrap : "as-tu" n'est jamais coupé en deux lignes ; raw : cette traduction contient du HTML #}
 				<h1>{{ 'De quoi <span class="text-nowrap">as-tu</span> besoin ?'|trans|raw }}</h1>
 				<p>{{ 'Tes voisins te donnent un coup de main, gratuitement, dans les 20 arrondissements de Paris.'|trans }}</p>
+				{{ include('layout/_demo.html.twig') }}
 				{{ include('layout/_recherche.html.twig') }}
 				{# trois recherches toutes prêtes : icône, texte affiché, mot cherché (dans la langue de la page) #}
 				<div class="puces">

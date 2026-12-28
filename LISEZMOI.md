@@ -41,6 +41,35 @@ Le site est sur http://localhost:8000. Comptes de démonstration, mot de passe `
 
 `app:donnees-demo` ajoute 20 membres, 1 administrateur et 37 annonces, tous fictifs, avec 40 photos, des likes et quelques conversations. La commande n'efface rien : si le site est déjà installé, elle complète seulement les membres de démonstration (adresses en `@example.com`).
 
+## Le bouton « Essayer la démo »
+
+Il permet aux recruteurs de tester le site sans s'inscrire : un clic les connecte au compte de Farid, partagé entre tous les visiteurs. Il est éteint par défaut. Pour l'allumer, ajouter dans `.env.local` :
+
+```
+DEMO_ACTIVE=1
+```
+
+puis lancer `php bin/console cache:clear`. Le bouton apparaît sur l'accueil et la page de connexion, avec un bandeau « Site de démonstration » en haut de chaque page. Le mot de passe du compte partagé ne peut pas être changé.
+
+Sur le site en ligne, dans cet ordre :
+
+1. Remplir le site : `php bin/console app:donnees-demo`. Les membres fictifs reçoivent un mot de passe au hasard, et aucun administrateur fictif n'est créé : `voisins2023` n'y marche pas.
+2. S'inscrire sur le site avec sa propre adresse, puis se donner l'administration : `php bin/console app:nommer-admin adresse@exemple.fr`
+3. Chez l'hébergeur, créer une tâche planifiée (« cron ») chaque nuit, avec les vrais chemins :
+
+```
+0 4 * * * php /chemin/du/site/bin/console app:donnees-demo --remise-a-zero --no-interaction
+```
+
+**Attention :** `--remise-a-zero` efface tous les membres, leurs annonces, leurs messages et leurs photos. Seuls les administrateurs nommés à l'étape 2 et leurs annonces restent. La commande refuse de tourner sans `DEMO_ACTIVE=1`. Sur le Mac, ne pas la lancer sur une base à garder.
+
+| Fichier | Rôle |
+| --- | --- |
+| `src/Service/Demo.php` | dit si la démo est allumée, et quel compte est partagé |
+| `src/Controller/DemoController.php` | connecte le visiteur quand il clique |
+| `templates/layout/_demo.html.twig` | le bouton |
+| `src/Command/DonneesDemoCommand.php` | les données fictives et la remise à zéro |
+
 ## Mettre à jour un site déjà installé
 
 ```
@@ -91,7 +120,7 @@ La base de test, `voisins_test`, est effacée à chaque lancement. La base du si
 - Menu en bas de l'écran sur téléphone (`templates/layout/_menu_mobile.html.twig`).
 - Une annonce sans photo affiche l'illustration de sa catégorie.
 - Site et administration en quatre langues, page de mentions légales, pages d'erreur.
-- Commande de données fictives et 47 tests automatisés.
+- Commande de données fictives et 54 tests automatisés.
 
 **Supprimé, car inutilisé ou en double**
 - `AdminController` et `CategoryType` (remplacés par EasyAdmin), `UserController`, `Annonce1Type`, les modèles Twig liés et les fichiers Docker.

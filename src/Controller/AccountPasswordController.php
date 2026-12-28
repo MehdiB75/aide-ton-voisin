@@ -4,6 +4,7 @@ namespace App\Controller;
 
 
 use App\Form\ChangePasswordType;
+use App\Service\Demo;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
@@ -26,10 +27,17 @@ class AccountPasswordController extends AbstractController
     /**
      * @Route("/mon-compte/modifier-le-mot-de-passe", name="app_account_password")
      */
-    public function index(Request $request, UserPasswordHasherInterface $hasher, TranslatorInterface $translator): Response
+    public function index(Request $request, UserPasswordHasherInterface $hasher, TranslatorInterface $translator, Demo $demo): Response
     {
         // toujours le membre connecté : impossible de viser le compte d'un autre
         $user = $this->getUser();
+
+        // le compte de la démo sert à tout le monde : son mot de passe ne change pas
+        if ($demo->estComptePartage($user)) {
+            $this->addFlash('warning', 'Ce compte est partagé : son mot de passe ne peut pas être changé.');
+
+            return $this->redirectToRoute('app_account');
+        }
 
         // inscrit avec Google : pas de mot de passe actuel à demander
         $ancien = null !== $user->getPassword();

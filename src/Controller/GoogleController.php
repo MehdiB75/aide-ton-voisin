@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use App\Security\LoginFormAuthenticator;
+use App\Service\Demo;
 use App\Service\GoogleConnexion;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
@@ -22,10 +23,12 @@ use Symfony\Component\Security\Http\Authentication\UserAuthenticatorInterface;
 class GoogleController extends AbstractController
 {
     private $google;
+    private $demo;
 
-    public function __construct(GoogleConnexion $google)
+    public function __construct(GoogleConnexion $google, Demo $demo)
     {
         $this->google = $google;
+        $this->demo = $demo;
     }
 
     /**
@@ -70,6 +73,13 @@ class GoogleController extends AbstractController
             $this->addFlash('danger', 'La connexion avec Google n\'a pas abouti. Réessaie, ou utilise ton e-mail et ton mot de passe.');
 
             return $this->redirectToRoute($pageErreur);
+        }
+
+        // le compte de la démo sert à tout le monde : personne ne peut le relier au sien
+        if ($this->demo->estComptePartage($membre)) {
+            $this->addFlash('warning', 'Ce compte est partagé : il ne peut pas être relié à Google.');
+
+            return $this->redirectToRoute('app_account');
         }
 
         // un membre a-t-il déjà utilisé ce compte Google ?

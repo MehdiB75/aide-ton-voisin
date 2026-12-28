@@ -8,6 +8,8 @@
 		<h1>{{ 'Connexion'|trans }}</h1>
 		<p>{{ 'Connecte-toi pour accéder à ton compte et aux annonces.'|trans }}</p>
 
+		{{ include('layout/_demo.html.twig') }}
+
 		{# Google d'abord, puis e-mail et mot de passe #}
 		{% if google_active() %}
 			{{ include('security/_google.html.twig') }}

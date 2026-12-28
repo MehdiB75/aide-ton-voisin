@@ -72,6 +72,15 @@
 'Et toi, que sais-tu faire ?': 'Y a ti, ¿qué se te da bien?'
 'Proposer mon aide': 'Ofrecer mi ayuda'
 
+# ----- Mode démonstration -----
+'Site de démonstration': 'Sitio de demostración'
+'Tout est inventé et remis à zéro chaque nuit. N''écris rien de personnel.': 'Todo es ficticio y se restablece cada noche. No escribas nada personal.'
+'Essayer la démo': 'Probar la demo'
+'Sans inscription, en un clic.': 'Sin registro, en un clic.'
+'La démo n''a pas pu s''ouvrir. Réessaie dans un instant.': 'No se ha podido abrir la demo. Inténtalo de nuevo en un momento.'
+'Ce compte est partagé : son mot de passe ne peut pas être changé.': 'Esta cuenta es compartida: no se puede cambiar su contraseña.'
+'Ce compte est partagé : il ne peut pas être relié à Google.': 'Esta cuenta es compartida: no se puede vincular a Google.'
+
 # ----- Le concept -----
 'Le concept : l''entraide entre voisins à Paris': 'Cómo funciona: ayuda entre vecinos en París'
 'Comment fonctionne Aide ton voisin ? Des bénévoles proposent gratuitement leur aide aux habitants de leur arrondissement : bricolage, devoirs, sport, prêt de matériel.': '¿Cómo funciona Aide ton voisin? Personas voluntarias ofrecen ayuda gratuita a los habitantes de su distrito: bricolaje, deberes, deporte, préstamo de material.'

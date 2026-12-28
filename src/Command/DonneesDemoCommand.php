@@ -8,10 +8,12 @@ use App\Entity\Message;
 use App\Entity\User;
 use App\Repository\CategoryRepository;
 use App\Repository\UserRepository;
+use App\Service\Demo;
 use App\Service\PhotoManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -21,8 +23,11 @@ use Symfony\Component\String\Slugger\AsciiSlugger;
  * Ajoute des membres et des annonces fictifs, avec des photos, des likes et des messages :
  * php bin/console app:donnees-demo
  *
- * La commande n'efface rien : elle ajoute seulement ce qui manque aux membres de
+ * Ainsi, la commande n'efface rien : elle ajoute seulement ce qui manque aux membres de
  * démonstration (adresses en @example.com). On peut donc la relancer sans risque.
+ *
+ * Pour une démo en ligne (DEMO_ACTIVE=1), on la lance chaque nuit avec --remise-a-zero :
+ * elle efface alors tous les membres, sauf les vrais administrateurs, puis recommence.
  */
 class DonneesDemoCommand extends Command
 {
@@ -144,8 +149,9 @@ class DonneesDemoCommand extends Command
     private $photoManager;
     private $dossierDemo;
     private $environment;
+    private $demo;
 
-    public function __construct(EntityManagerInterface $entityManager, UserRepository $userRepository, CategoryRepository $categoryRepository, UserPasswordHasherInterface $hasher, PhotoManager $photoManager, string $dossierDemo, string $environment)
+    public function __construct(EntityManagerInterface $entityManager, UserRepository $userRepository, CategoryRepository $categoryRepository, UserPasswordHasherInterface $hasher, PhotoManager $photoManager, string $dossierDemo, string $environment, Demo $demo)
     {
         parent::__construct();
         $this->entityManager = $entityManager;
@@ -155,18 +161,77 @@ class DonneesDemoCommand extends Command
         $this->photoManager = $photoManager;
         $this->dossierDemo = $dossierDemo;
         $this->environment = $environment;
+        $this->demo = $demo;
+    }
+
+    protected function configure(): void
+    {
+        $this->addOption('remise-a-zero', null, InputOption::VALUE_NONE, 'Efface d\'abord les membres, les annonces et les messages (démo en ligne seulement)');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
 
-        // le mot de passe de démo est public : jamais sur le vrai site
-        if ('prod' === $this->environment) {
-            $io->error('Commande interdite en production.');
+        // des membres fictifs n'ont rien à faire sur un vrai site en ligne
+        if ('prod' === $this->environment && !$this->demo->estActive()) {
+            $io->error('Commande interdite en production, sauf pour une démo (DEMO_ACTIVE=1).');
 
             return Command::FAILURE;
         }
+
+        if (!$input->getOption('remise-a-zero')) {
+            return $this->remplir($io);
+        }
+
+        // jamais sur un site normal : on y perdrait les vrais membres
+        if (!$this->demo->estActive()) {
+            $io->error('La remise à zéro demande DEMO_ACTIVE=1 dans .env.local.');
+
+            return Command::FAILURE;
+        }
+
+        // dans le Terminal, on demande confirmation ; la tâche de nuit s'en passe avec --no-interaction
+        if ($input->isInteractive() && !$io->confirm('Effacer tous les membres, sauf les vrais administrateurs, avec leurs annonces et leurs messages ?', false)) {
+            $io->warning('Rien n\'a été effacé. Pour une tâche automatique, ajouter --no-interaction.');
+
+            return Command::FAILURE;
+        }
+
+        // une transaction : si le remplissage échoue, la base revient comme avant
+        return $this->entityManager->wrapInTransaction(function () use ($io) {
+            $this->vider();
+
+            return $this->remplir($io);
+        });
+    }
+
+    /**
+     * Efface les membres, sauf les vrais administrateurs. Leurs annonces, leurs likes, leurs
+     * messages et leurs photos partent avec eux.
+     */
+    private function vider(): void
+    {
+        foreach ($this->userRepository->findAll() as $membre) {
+            $fictif = substr($membre->getEmail(), -strlen(Demo::DOMAINE)) === Demo::DOMAINE;
+            if ($fictif || !in_array('ROLE_ADMIN', $membre->getRoles(), true)) {
+                $this->entityManager->remove($membre);
+            }
+        }
+
+        $this->entityManager->flush();
+        // Doctrine oublie ce qu'il gardait en mémoire et relira la base
+        $this->entityManager->clear();
+    }
+
+    /**
+     * Ajoute ce qui manque.
+     */
+    private function remplir(SymfonyStyle $io): int
+    {
+        // Le mot de passe de démo est écrit dans le code, donc connu de tous. Sur une démo en ligne,
+        // chaque membre en reçoit un au hasard : on entre par le bouton, et pas d'administrateur fictif.
+        $enLigne = $this->demo->estActive();
 
         // 1. les catégories
         $categories = [];
@@ -181,6 +246,10 @@ class DonneesDemoCommand extends Command
         $membres = []; // seulement ceux ajoutés cette fois-ci
         $slugger = new AsciiSlugger('fr');
         foreach (self::MEMBRES as [$prenom, $nom, $admin]) {
+            if ($admin && $enLigne) {
+                continue;
+            }
+
             // "Élodie" devient "elodie@example.com"
             $email = $slugger->slug($prenom)->lower().'@example.com';
             $tous[$prenom] = $this->userRepository->findOneBy(['email' => $email]);
@@ -194,7 +263,7 @@ class DonneesDemoCommand extends Command
                 ->setEmail($email)
                 ->setRoles($admin ? ['ROLE_ADMIN'] : []);
             // même hachage que lors d'une vraie inscription
-            $membre->setPassword($this->hasher->hashPassword($membre, self::MOT_DE_PASSE));
+            $membre->setPassword($this->hasher->hashPassword($membre, $enLigne ? bin2hex(random_bytes(16)) : self::MOT_DE_PASSE));
 
             $membres[$prenom] = $tous[$prenom] = $membre;
             $this->entityManager->persist($membre);
@@ -229,9 +298,13 @@ class DonneesDemoCommand extends Command
         $this->entityManager->flush();
 
         $io->success(sprintf(
-            'Ajoutés : %d membres, %d annonces, %d photos, %d likes et %d messages fictifs. Rien n\'a été effacé.',
+            'Ajoutés : %d membres, %d annonces, %d photos, %d likes et %d messages fictifs.',
             count($membres), $total, $photos, $likes, $messages
         ));
+        if ($enLigne) {
+            return Command::SUCCESS;
+        }
+
         $io->table(['Compte', 'E-mail', 'Mot de passe'], [
             ['Administrateur', 'admin@example.com', self::MOT_DE_PASSE],
             ['Membre', 'farid@example.com', self::MOT_DE_PASSE],

@@ -1,0 +1,11 @@
+{#
+	Le bouton "Essayer la démo", pour l'accueil et la connexion. Il est caché sur un site normal
+	et pour un membre connecté. Pour l'allumer : DEMO_ACTIVE=1 dans .env.local.
+#}
+{% if demo_active() and not app.user %}
+	<form class="demo" method="post" action="{{ path('app_demo') }}">
+		<input type="hidden" name="_token" value="{{ csrf_token('demo') }}">
+		<button class="btn btn-noir">{{ 'Essayer la démo'|trans }}</button>
+		<span>{{ 'Sans inscription, en un clic.'|trans }}</span>
+	</form>
+{% endif %}

@@ -9,9 +9,12 @@
 		<a class="btn btn-primary" href="{{ path('app_annonce_new') }}">{{ include('layout/_icone.html.twig', {nom: 'plus', taille: 20}) }} {{ 'Publier une annonce'|trans }}</a>
 		<a class="btn btn-outline-primary" href="{{ path('app_message_index') }}">{{ 'Mes messages'|trans }}</a>
 		<a class="btn btn-outline-primary" href="{{ path('app_account_photo') }}">{{ (app.user.photo ? 'Changer ma photo' : 'Ajouter ma photo')|trans }}</a>
-		<a class="btn btn-outline-primary" href="{{ path('app_account_password') }}">{{ (app.user.password ? 'Modifier mon mot de passe' : 'Choisir mon mot de passe')|trans }}</a>
-		{# seulement si le compte n'est pas encore relié à Google #}
-		{% if not app.user.googleId %}{{ include('security/_google.html.twig', {texte: 'Relier mon compte Google'}) }}{% endif %}
+		{# le compte de la démo est partagé : ses moyens de connexion ne changent pas #}
+		{% if not compte_partage(app.user) %}
+			<a class="btn btn-outline-primary" href="{{ path('app_account_password') }}">{{ (app.user.password ? 'Modifier mon mot de passe' : 'Choisir mon mot de passe')|trans }}</a>
+			{# seulement si le compte n'est pas encore relié à Google #}
+			{% if not app.user.googleId %}{{ include('security/_google.html.twig', {texte: 'Relier mon compte Google'}) }}{% endif %}
+		{% endif %}
 		{# visible seulement par les administrateurs #}
 		{% if is_granted('ROLE_ADMIN') %}
 			<a class="btn btn-outline-primary" href="{{ path('admin') }}">{{ 'Administration'|trans }}</a>

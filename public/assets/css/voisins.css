@@ -208,6 +208,12 @@ body:has(.sf-toolbarreset:not([style*="none"])) .bouton-carte { bottom: 8.75rem;
 .pied li a { display: inline-block; padding: .4rem 0; color: var(--peche); }
 .pied li a:hover { color: #fff; }
 
+/* Mode démonstration : le bandeau en haut de chaque page, et le bouton "Essayer la démo" */
+.bandeau-demo { margin: 0; padding: .5rem 15px; background: var(--brun); color: #fff; font-size: .875rem; line-height: 1.4; text-align: center; }
+.demo { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: 0; }
+.demo .btn-noir:hover { background: var(--brun); color: #fff; }
+.formulaire .demo { margin: 1.5rem 0; }
+
 /* Flèche "haut de page" : elle suit l'écran (sticky), puis s'arrête au-dessus du pied de page */
 .remonter { position: sticky; bottom: calc(5.75rem + var(--bas)); z-index: 10; align-self: flex-end; display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; margin: -4rem 1rem 1rem; border-radius: 50%; background: var(--brun); color: #fff; box-shadow: 0 6px 18px rgba(20, 22, 26, .25); visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
 .remonter.visible { visibility: visible; opacity: 1; }

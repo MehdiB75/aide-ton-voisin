@@ -72,6 +72,15 @@
 'Et toi, que sais-tu faire ?': 'And you, what are you good at?'
 'Proposer mon aide': 'Offer my help'
 
+# ----- Mode démonstration -----
+'Site de démonstration': 'Demo site'
+'Tout est inventé et remis à zéro chaque nuit. N''écris rien de personnel.': 'Everything is fictional and reset every night. Don''t write anything personal.'
+'Essayer la démo': 'Try the demo'
+'Sans inscription, en un clic.': 'No sign-up, just one click.'
+'La démo n''a pas pu s''ouvrir. Réessaie dans un instant.': 'The demo could not be opened. Try again in a moment.'
+'Ce compte est partagé : son mot de passe ne peut pas être changé.': 'This account is shared: its password can''t be changed.'
+'Ce compte est partagé : il ne peut pas être relié à Google.': 'This account is shared: it can''t be linked to Google.'
+
 # ----- Le concept -----
 'Le concept : l''entraide entre voisins à Paris': 'How it works: neighbours helping neighbours in Paris'
 'Comment fonctionne Aide ton voisin ? Des bénévoles proposent gratuitement leur aide aux habitants de leur arrondissement : bricolage, devoirs, sport, prêt de matériel.': 'How does Aide ton voisin work? Volunteers offer free help to people in their district: DIY, homework, sport, borrowing tools.'

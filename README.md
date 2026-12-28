@@ -12,6 +12,7 @@ A website where neighbours in Paris help each other for free: lending a drill, l
 - Listings with photos and likes
 - Private messages between members, so that no email address is ever shown
 - Sign-up with an email address, or with Google if you add your own keys
+- Optional demo mode: one click to try the site without signing up, with the data reset every night
 - Admin area for listings, categories and members
 - In English, Spanish, Catalan and French, chosen from the browser's language or from the menu
 - Can be installed on a phone like an app
@@ -53,6 +54,8 @@ You need PHP 7.4 or later, Composer and MySQL.
    ```
 
 Open http://localhost:8000. Two sample accounts exist only on your copy, with the password `voisins2023`: `farid@example.com` (member) and `admin@example.com` (administrator).
+
+To show the "Try the demo" button, add `DEMO_ACTIVE=1` to `.env.local`. The details are in `LISEZMOI.md`.
 
 To run the tests, which use a separate database:
 
