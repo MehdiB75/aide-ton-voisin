@@ -1,0 +1,473 @@
+/* ==========================================================================
+   Aide ton voisin : le style du site. Ce fichier s'ajoute à Bootstrap 4.
+
+   Sommaire
+    1. Police et couleurs
+    2. Base : textes, liens, espacements
+    3. Boutons, icônes et pastilles de recherche
+    4. En-tête, menu du téléphone, pied de page, flèche
+    5. Accueil
+    6. Barre de recherche
+    7. Carte de Paris
+    8. Annonces : cartes, liste, page d'une annonce
+    9. Photos de profil, likes, messagerie, catégories
+   10. Formulaires
+   11. Tablette et ordinateur
+   12. Mouvement
+
+   Le fichier est écrit d'abord pour le téléphone. La partie 11 ajoute ce qui
+   change sur un écran plus large.
+   1rem = 16 pixels, la taille de texte normale du navigateur.
+   ========================================================================== */
+
+
+/* ---------- 1. Police et couleurs ---------- */
+
+@font-face {
+    font-family: 'Rubik';
+    src: url('../fonts/rubik.woff2') format('woff2');
+    font-weight: 300 900;
+    font-display: swap;         /* le texte s'affiche tout de suite, même si la police arrive après */
+}
+
+/* Les couleurs du site. Pour en changer une partout, il suffit de la modifier ici.
+   On les utilise ensuite avec var(--brun). */
+:root {
+    --brun: #8A4B3A;            /* liens, plaques, flèche, pied de page */
+    --peche: #FBD9C6;           /* logo, bordures, ronds de couleur */
+    --peche-clair: #FDE9DE;     /* grand fond de l'accueil */
+    --peche-pale: #FEF4EE;      /* pastilles et fonds légers */
+    --ciel: #A9DAF2;            /* boutons : toujours avec un texte noir, le blanc serait illisible */
+    --ciel-clair: #DAEEF8;      /* survol des boutons */
+    --ciel-pale: #E3F2FA;       /* bande de la carte de Paris */
+    --noir: #14161A;            /* titres */
+    --gris: #434955;            /* textes */
+    --bordure: #8C776D;         /* contour des champs, assez foncé pour être bien vu */
+    --trait: #F3E4DB;           /* lignes de séparation */
+    --rouge: #B3261E;           /* supprimer, erreurs */
+    --coeur: #D8432F;           /* "j'aime" */
+    --bas: env(safe-area-inset-bottom, 0px);   /* place de la barre d'accueil des iPhone sans bouton ; 0 ailleurs */
+    --ombre: 0 2px 6px rgba(90, 45, 30, .08), 0 6px 22px rgba(90, 45, 30, .09);
+    --ombre-forte: 0 14px 34px rgba(90, 45, 30, .18);
+}
+
+
+/* ---------- 2. Base ---------- */
+
+/* flex en colonne + min-height : le pied de page reste en bas, même si la page est courte */
+body {
+    font-family: 'Rubik', sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--gris);
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* téléphone à l'horizontale : le texte ne passe pas sous l'encoche */
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* overflow-wrap : un mot ou un lien trop long passe à la ligne au lieu d'élargir la page */
+main { flex: 1; overflow-wrap: break-word; }
+
+/* clamp(minimum, taille idéale, maximum) : le titre grandit avec l'écran, sans jamais dépasser */
+h1, h2, h3 { color: var(--noir); font-weight: 700; line-height: 1.12; text-wrap: balance; }
+h1 { font-size: 2.25rem; font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: 1rem; }
+h2 { font-size: 1.75rem; font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 0; }
+
+a { color: var(--brun); text-decoration: underline; }
+a:hover { color: var(--noir); }
+
+/* le contour montre où l'on est quand on se déplace au clavier : à ne pas supprimer */
+:focus-visible { outline: 3px solid var(--brun) !important; outline-offset: 3px; box-shadow: none !important; }
+.pied :focus-visible { outline-color: #fff !important; }    /* sur fond brun, il doit être blanc */
+
+/* lien "Aller au contenu", caché au-dessus de l'écran jusqu'à ce qu'on l'atteigne au clavier */
+.evitement { position: absolute; left: 1rem; top: -5rem; z-index: 20; padding: .75rem 1rem; background: var(--noir); color: #fff; }
+.evitement:focus { top: 0; color: #fff; }
+
+.page { padding-top: 2rem; padding-bottom: 5rem; }
+.bloc { padding-top: 3rem; padding-bottom: 3rem; }
+.texte { max-width: 42rem; margin: 0 auto; }                /* une ligne trop longue se lit mal */
+.texte h2 { font-size: 1.6rem; margin: 3rem 0 .75rem; }
+.chapeau { font-size: 1.2rem; }
+.note { font-size: .9375rem; margin: 0; }
+
+.alert { border: 0; border-radius: .75rem; }
+
+
+/* ---------- 3. Boutons, icônes et pastilles ---------- */
+
+/* min-height 48px : assez grand pour le doigt */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 3rem;
+    padding: .4rem 1.35rem;
+    border-width: 2px;
+    border-radius: .75rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+.btn-lg { min-height: 3.5rem; padding: .5rem 1.75rem; }
+.btn-sm { min-height: 2.75rem; padding: .3rem 1rem; }
+.btn-block { display: flex; }
+
+/* le bouton principal : bleu ciel, texte noir */
+.btn-primary { background: var(--ciel); border-color: var(--ciel); color: var(--noir); }
+.btn-primary:hover, .btn-primary:not(:disabled):active { background: var(--ciel-clair); border-color: var(--ciel-clair); color: var(--noir); }
+/* le bouton secondaire : seulement un contour */
+.btn-outline-primary { background: #fff; border-color: var(--brun); color: var(--brun); }
+.btn-outline-primary:hover, .btn-outline-primary:not(:disabled):active { background: var(--brun); border-color: var(--brun); color: #fff; }
+.btn-outline-danger { background: #fff; border-color: var(--rouge); color: var(--rouge); }
+.btn-outline-danger:hover { background: var(--rouge); border-color: var(--rouge); }
+.btn-noir { background: var(--noir); color: #fff; }
+.btn-noir:hover { background: #fff; color: var(--noir); }
+
+/* bouton Google : fond blanc et contour gris, demandés par la charte de Google */
+.btn-google { background: #fff; border: 1px solid #747775; color: #1F1F1F; font-weight: 500; }
+.btn-google:hover { background: #F2F2F2; color: #1F1F1F; }
+
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+
+/* icônes de layout/_icone.html.twig : currentColor = la couleur du texte autour */
+.icone { flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+/* les catégories. Sur téléphone, elles tiennent sur une ligne que l'on fait glisser :
+   la marge négative les laisse aller jusqu'au bord de l'écran. */
+.puces { display: flex; gap: .6rem; margin: 0 -15px; padding: 4px 15px; overflow-x: auto; scrollbar-width: none; }
+.puces::-webkit-scrollbar { display: none; }
+.puce {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2.75rem;
+    padding: 0 1rem 0 .8rem;
+    border-radius: 1.4rem;
+    background: var(--peche-pale);
+    color: var(--noir);
+    font-size: 1rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.puce .icone { color: var(--brun); }
+.puce:hover { background: var(--peche-clair); }
+/* aria-current : la catégorie choisie */
+.puce[aria-current], .puce[aria-current] .icone { background: var(--brun); color: #fff; }
+
+
+/* ---------- 4. En-tête, menu du téléphone, pied de page, flèche ---------- */
+
+.entete { background: #fff; box-shadow: 0 1px 0 var(--trait); }
+.entete .container { display: flex; align-items: center; gap: 2rem; min-height: 3.9rem; }
+.marque { display: inline-flex; align-items: center; gap: .6rem; color: var(--noir); font-weight: 700; font-size: 1.2rem; text-decoration: none; white-space: nowrap; }
+.menu, .entete-actions { display: none; }                   /* sur téléphone : voir .menu-mobile */
+
+/* le menu des langues : à droite du logo sur téléphone, après le menu sur ordinateur */
+.langues { position: relative; margin-left: auto; }
+.langues summary { display: flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: 0 .6rem; border-radius: 1.4rem; color: var(--noir); font-size: 1rem; font-weight: 500; list-style: none; cursor: pointer; }
+.langues summary::-webkit-details-marker { display: none; }  /* pas de petit triangle, Safari compris */
+.langues summary:hover { background: var(--peche-clair); }
+.langues ul { position: absolute; right: 0; top: calc(100% + .35rem); z-index: 14; min-width: 10rem; margin: 0; padding: .4rem; list-style: none; background: #fff; border-radius: .9rem; box-shadow: var(--ombre-forte); }
+.langues a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem; border-radius: .6rem; color: var(--noir); text-decoration: none; }
+.langues a:hover { background: var(--peche-pale); }
+.langues a[aria-current] { background: var(--peche-clair); font-weight: 600; }
+
+/* le menu du téléphone : fixé en bas, cinq colonnes égales (flex: 1) */
+.menu-mobile { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: flex; padding: 4px 6px calc(4px + var(--bas)); background: #fff; box-shadow: 0 -1px 0 var(--trait), 0 -8px 24px rgba(90, 45, 30, .08); }
+.menu-mobile a { position: relative; flex: 1; min-width: 0; min-height: 3.75rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--gris); font-size: .8125rem; line-height: 1.2; text-decoration: none; }
+/* très petit téléphone : "Connexion" tient dans sa colonne */
+@media (max-width: 339px) { .menu-mobile a { font-size: .75rem; } }
+.menu-mobile a[aria-current] { color: var(--brun); font-weight: 600; }
+.menu-mobile a[aria-current] .icone { fill: var(--peche); }
+/* le rond "Publier" dépasse au-dessus de la barre grâce à la marge négative */
+.menu-mobile .publier { justify-content: flex-end; padding-bottom: .45rem; color: var(--noir); font-weight: 500; }
+.menu-mobile .publier span { display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; margin-top: -1.7rem; border-radius: 50%; background: var(--ciel); box-shadow: 0 0 0 5px #fff; }
+.menu-mobile .publier .icone { fill: none !important; stroke-width: 2.5; }
+.menu-mobile .pastille { position: absolute; top: .25rem; left: calc(50% + .35rem); }
+
+/* en mode développement, la barre noire de Symfony est aussi en bas : le menu se place au-dessus */
+body:has(.sf-toolbarreset:not([style*="none"])) .menu-mobile { bottom: 36px; }
+body:has(.sf-toolbarreset:not([style*="none"])) .bouton-carte { bottom: 8.75rem; }
+
+/* le petit nombre de messages non lus */
+.pastille { display: inline-block; min-width: 1.25rem; padding: 0 .35rem; border-radius: .7rem; background: var(--brun); color: #fff; font-size: .8125rem; font-weight: 600; line-height: 1.25rem; text-align: center; }
+
+/* padding-bottom : la place du menu du téléphone, qui recouvre le bas de la page */
+.pied { background: var(--brun); color: #fff; padding: 2.25rem 0 calc(7rem + var(--bas)); }
+.pied .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.pied .marque { color: #fff; }
+.pied p, .pied ul { margin: 0; }
+.pied ul { display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; padding: 0; list-style: none; }
+.pied li a { display: inline-block; padding: .4rem 0; color: var(--peche); }
+.pied li a:hover { color: #fff; }
+
+/* Flèche "haut de page" : elle suit l'écran (sticky), puis s'arrête au-dessus du pied de page */
+.remonter { position: sticky; bottom: calc(5.75rem + var(--bas)); z-index: 10; align-self: flex-end; display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; margin: -4rem 1rem 1rem; border-radius: 50%; background: var(--brun); color: #fff; box-shadow: 0 6px 18px rgba(20, 22, 26, .25); visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
+.remonter.visible { visibility: visible; opacity: 1; }
+.remonter:hover { background: var(--noir); color: #fff; }
+.remonter .icone { stroke-width: 2.3; }
+
+
+/* ---------- 5. Accueil ---------- */
+
+.accueil { background: var(--peche-clair); overflow: hidden; }  /* hidden : les immeubles dépassent exprès à droite */
+.accueil-texte { display: flex; flex-direction: column; gap: 1.1rem; padding: 1.9rem 0 1.5rem; }
+.accueil h1 { margin: 0; font-size: 2.75rem; font-size: clamp(2.5rem, 5.6vw, 4.9rem); line-height: 1; letter-spacing: -.025em; }
+.accueil p { margin: 0; max-width: 32rem; color: var(--noir); font-size: 1.125rem; text-wrap: balance; }
+.accueil .puce { background: #fff; }
+.accueil .puce:hover { background: var(--peche-pale); }
+.accueil-image { display: block; width: 100%; height: auto; }
+
+.titre-lien { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .5rem 2rem; margin-bottom: 1.5rem; }
+.titre-lien a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-weight: 600; }
+
+.invitation { margin: 1.75rem 0 0; }
+
+.quartier { background: var(--ciel-pale); color: var(--noir); }
+.quartier .container { display: grid; gap: 1.5rem; align-items: center; }
+.quartier p { max-width: 26rem; margin: 1rem 0; }
+.choix { display: flex; flex-wrap: wrap; gap: .5rem .75rem; max-width: 26rem; background: #fff; border-radius: 1rem; padding: 1.1rem 1.25rem; }
+.choix label { flex: 0 0 100%; margin: 0; font-weight: 500; }
+.choix select { flex: 1; min-width: 8rem; }
+
+.temoignages { display: grid; gap: 2rem 3rem; margin: 2rem 0; }
+.temoignages figure { margin: 0; }
+.temoignages blockquote { margin: 0 0 .75rem; color: var(--noir); font-size: 1.35rem; line-height: 1.3; font-weight: 500; text-wrap: pretty; }
+
+.appel { background: var(--ciel); padding: 2.75rem 0; }
+.appel .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2.5rem; }
+
+
+/* ---------- 6. Barre de recherche ---------- */
+
+.barre-recherche { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; width: 100%; padding: .75rem; background: #fff; border-radius: 1.1rem; box-shadow: 0 12px 34px rgba(90, 45, 30, .16); }
+/* sur téléphone : le service sur toute la largeur, puis le lieu et le bouton côte à côte */
+.barre-recherche .champ { flex: 1 1 8rem; min-width: 0; padding: .35rem .75rem; }
+.barre-recherche .champ:first-child { flex-basis: 100%; border-bottom: 1px solid var(--trait); }
+.barre-recherche label { display: block; margin: 0; font-size: .875rem; }
+/* appearance: none enlève le style du navigateur ; les 16px évitent le zoom automatique sur iPhone */
+.barre-recherche input, .barre-recherche select { width: 100%; min-height: 1.9rem; padding: 0; border: 0; border-radius: .25rem; background: transparent; color: var(--noir); font: inherit; font-weight: 500; text-overflow: ellipsis; }
+.barre-recherche input { -webkit-appearance: none; appearance: none; }
+.barre-recherche input::placeholder { color: #69645F; opacity: 1; font-weight: 400; }
+.barre-recherche select { margin-left: -4px; }              /* aligne le texte de la liste avec son titre */
+.barre-recherche .btn { min-height: 3.25rem; }
+.barre-recherche .btn .icone { stroke-width: 2.4; }
+
+
+/* ---------- 7. Carte de Paris ---------- */
+
+.plan { display: block; width: 100%; height: auto; }
+.plan path { stroke: #fff; stroke-width: 5; stroke-linejoin: round; }
+.plan text { font-size: 40px; font-weight: 600; fill: var(--noir); text-anchor: middle; dominant-baseline: central; }
+.plan a { text-decoration: none; outline: none; }
+/* plan-0 : aucune annonce ... plan-3 : trois annonces ou plus */
+.plan-0 path { fill: #F4EFEC; }
+.plan-1 path { fill: #FBD9C6; }
+.plan-2 path { fill: #F1B496; }
+.plan-3 path { fill: #DE8967; }
+/* arrondissement survolé ou choisi */
+.plan a:hover path, .plan a[aria-current] path { fill: var(--brun); }
+.plan a:hover text, .plan a[aria-current] text { fill: #fff; }
+.plan a:focus-visible path { stroke: var(--noir); stroke-width: 12; paint-order: stroke; }
+/* sur la bande bleue de l'accueil, les traits prennent la couleur du fond */
+.quartier .plan path { stroke: var(--ciel-pale); }
+.quartier .plan-0 path { fill: #fff; }
+
+
+/* ---------- 8. Annonces ---------- */
+
+.titre-annonces { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.1rem; margin-bottom: 1.25rem; }
+.titre-annonces h1, .titre-annonces p { margin: 0; }
+.resultat { font-size: 1.15rem; overflow-wrap: anywhere; }
+.resultat strong { color: var(--noir); font-weight: 600; }
+.page .barre-recherche { margin-bottom: 1.25rem; box-shadow: var(--ombre); }
+
+.recherche { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+/* sur téléphone, la carte de Paris est cachée ; le bouton "Carte" ajoute la classe "ouvert" */
+.plan-cote { display: none; }
+.plan-cote.ouvert { display: block; }
+.plan-cote h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; }
+.plan-cote .note { margin-top: 1rem; }
+.bouton-carte { position: fixed; left: 50%; bottom: calc(6.5rem + var(--bas)); z-index: 9; transform: translateX(-50%); display: flex; align-items: center; gap: .55rem; min-height: 3rem; padding: 0 1.35rem; border: 0; border-radius: 1.5rem; background: var(--noir); color: #fff; font-weight: 600; white-space: nowrap; box-shadow: 0 8px 22px rgba(20, 22, 26, .3); }
+
+/* auto-fill + minmax : le navigateur met autant de colonnes de 15rem que possible */
+.cartes { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+
+.carte { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 1.1rem; background: #fff; box-shadow: var(--ombre); transition: transform .18s, box-shadow .18s; }
+.carte:hover { transform: translateY(-4px); box-shadow: var(--ombre-forte); }
+.carte[hidden] { display: none; }                           /* cartes en attente de "Voir plus d'annonces" */
+.carte-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--peche-clair); }
+.carte-texte { flex: 1; display: flex; flex-direction: column; gap: .65rem; padding: 1rem 1.1rem; }
+.carte-texte p { margin: 0; }
+.carte-titre { margin: 0; font-size: 1.1875rem; line-height: 1.28; font-weight: 600; text-wrap: pretty; overflow-wrap: anywhere; }
+.carte-titre a { color: inherit; text-decoration: none; }
+/* ce calque invisible couvre la carte : on peut cliquer n'importe où */
+.carte-titre a::after { content: ''; position: absolute; inset: 0; border-radius: 1.1rem; }
+.carte-titre a:focus-visible { outline: none !important; }
+.carte-titre a:focus-visible::after { outline: 3px solid var(--brun); outline-offset: -3px; }
+.carte-pied { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: auto; padding-top: .25rem; color: var(--noir); }
+.carte .actions { position: relative; z-index: 1; margin-top: auto; }
+/* z-index: 1 : ces boutons passent au-dessus du calque invisible */
+.ecrire { position: relative; z-index: 1; flex: none; display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--peche-pale); }
+.ecrire:hover { background: var(--peche-clair); }
+
+.carte-infos { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; font-size: .9375rem; }
+/* deux traits intérieurs, comme le liseré des plaques de rue */
+.plaque { background: var(--brun); color: #fff; font-weight: 600; font-size: .875rem; line-height: 1.2; padding: .3rem .6rem; border-radius: .25rem; box-shadow: inset 0 0 0 2px var(--brun), inset 0 0 0 3px var(--peche); white-space: nowrap; }
+.plaque sup { top: -.35em; font-size: .7em; }
+
+.voir-plus { margin: 2rem auto 0; }
+.voir-plus:not([hidden]) { display: flex; }
+.vide { background: var(--peche-pale); border-radius: 1.1rem; padding: 1.75rem; }
+.vide strong { color: var(--noir); font-size: 1.25rem; font-weight: 600; }
+.vide > :last-child { margin-bottom: 0; }
+
+/* la page d'une annonce */
+/* anywhere : comme break-word, mais aussi à l'intérieur d'une grille */
+.fiche { display: grid; gap: 2rem; overflow-wrap: anywhere; }
+.fiche .carte-infos { margin-bottom: 1rem; }
+.annonce-photo { display: block; width: 100%; max-height: 28rem; object-fit: cover; border-radius: 1.1rem; margin-bottom: 1.5rem; background: var(--peche-clair); }
+.contact { display: grid; gap: 1rem; justify-items: start; background: var(--peche-pale); border-radius: 1.1rem; padding: 1.5rem; }
+.contact .note { overflow-wrap: anywhere; }
+.contact .actions { margin: 0; }
+
+
+/* ---------- 9. Photos de profil, likes, messagerie, catégories ---------- */
+
+.membre { display: flex; align-items: center; gap: .6rem; min-width: 0; overflow-wrap: anywhere; }
+.avatar { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; object-fit: cover; background: var(--peche); color: var(--noir); font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; }
+/* membre sans photo : quatre couleurs possibles (voir _avatar.html.twig) */
+.avatar-1 { background: #D3ECF8; }
+.avatar-2 { background: #CFEBD9; }
+.avatar-3 { background: #F6C9B2; }
+h1 .avatar { width: 3.5rem; height: 3.5rem; font-size: 1.5rem; }
+.avatar-grand .avatar { width: 9rem; height: 9rem; font-size: 3.5rem; margin-bottom: 1.5rem; }
+
+.like { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 2.75rem; min-height: 2.75rem; padding: 0 .85rem 0 .7rem; border: 0; border-radius: 1.4rem; background: #fff; color: var(--noir); font-size: .9375rem; font-weight: 600; box-shadow: 0 2px 8px rgba(20, 22, 26, .18); }
+/* sur une carte : en haut à droite, au-dessus de la photo */
+.carte > .like, .carte > .form-like { position: absolute; top: .75rem; right: .75rem; z-index: 1; }
+button.like:hover { background: var(--peche-clair); }
+.like path { fill: none; stroke: var(--noir); stroke-width: 2; stroke-linejoin: round; }
+.like[aria-pressed="true"] path { fill: var(--coeur); stroke: var(--coeur); }
+
+/* la liste des conversations, puis le fil des messages */
+.conversations, .fil { list-style: none; padding: 0; margin: 2rem 0; }
+.conversations li { border-bottom: 1px solid var(--trait); }
+.conversations a { display: flex; align-items: center; gap: 1rem; padding: 1rem .5rem; color: var(--gris); text-decoration: none; border-radius: .75rem; }
+.conversations a:hover { background: var(--peche-pale); }
+.conversations strong { color: var(--noir); }
+.conversations time { flex: none; font-size: .875rem; }
+.conversation-texte { flex: 1; min-width: 0; }
+.extrait { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }  /* une ligne, puis "..." */
+.nouveau .extrait { color: var(--noir); font-weight: 500; }
+.fil li { max-width: 85%; margin-bottom: 1.25rem; }
+.fil .envoye { margin-left: auto; text-align: right; }      /* mes messages à droite */
+.bulle { display: inline-block; margin: .25rem 0; padding: .75rem 1rem; border-radius: 1.1rem; background: var(--peche-pale); color: var(--noir); text-align: left; overflow-wrap: anywhere; }
+.envoye .bulle { background: var(--ciel); }
+
+.categories { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.categories a { display: block; height: 100%; background: var(--peche-pale); border-radius: 1.1rem; padding: 1.25rem; color: var(--noir); font-weight: 600; font-size: 1.125rem; text-decoration: none; }
+.categories a:hover { background: var(--peche-clair); }
+.categories .icone { display: block; margin-bottom: .6rem; color: var(--brun); }
+.categories span { display: block; font-weight: 400; font-size: 1rem; color: var(--gris); }
+
+
+/* ---------- 10. Formulaires ---------- */
+
+.formulaire { max-width: 34rem; margin: 0 auto; }
+.form-group label, .form-group legend { color: var(--noir); font-weight: 500; margin-bottom: .35rem; }
+.form-control, .custom-select { height: auto; min-height: 3rem; border: 2px solid var(--bordure); border-radius: .75rem; color: var(--noir); font-size: 1.0625rem; }
+.form-control:focus, .custom-select:focus { border-color: var(--brun); }
+.form-control::placeholder { color: #69645F; }
+.form-control:disabled { background: var(--peche-pale); }
+.form-control-file { padding: .6rem; border: 2px solid var(--bordure); border-radius: .75rem; color: var(--noir); }
+.form-text { color: var(--gris) !important; }
+.suite { margin-top: 2rem; }
+.formulaire .btn-google { display: flex; }
+/* "ou" entre deux traits : ::before et ::after dessinent les traits */
+.ou { display: flex; align-items: center; gap: 1rem; margin: 1.25rem 0; }
+.ou::before, .ou::after { content: ''; flex: 1; border-top: 1px solid var(--trait); }
+
+
+/* ---------- 11. Tablette et ordinateur ---------- */
+
+/* Téléphone seulement : les annonces de l'accueil tiennent sur une ligne que l'on fait glisser */
+@media (max-width: 44.99em) {
+    .invitation { margin-top: .5rem; }
+    .defile { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 16.75rem; gap: 1rem; margin: 0 -15px; padding: 4px 15px 1.75rem; overflow-x: auto; }
+}
+
+/* à partir de 720 pixels : la recherche tient sur une seule ligne */
+@media (min-width: 45em) {
+    .barre-recherche .champ { flex: 1 1 7rem; }
+    .barre-recherche .champ:first-child { flex: 2.2 1 11rem; border-bottom: 0; }
+    .barre-recherche .champ + .champ { border-left: 1px solid var(--trait); }
+    .temoignages { grid-template-columns: repeat(3, 1fr); }
+    .bouton-carte, .remonter { bottom: calc(6rem + var(--bas)); }
+}
+
+/* à partir de 992 pixels : le menu passe en haut et le menu du téléphone disparaît */
+@media (min-width: 62em) {
+    html { scroll-padding-top: 6rem; }                      /* un lien vers #cookies s'arrête sous l'en-tête */
+    .container { max-width: 77.5rem; }
+    .page { padding-top: 2.75rem; }
+    .bloc { padding-top: 4.75rem; padding-bottom: 4.75rem; }
+
+    .entete { position: sticky; top: 0; z-index: 12; }      /* l'en-tête reste visible quand on descend */
+    .entete .container { min-height: 5rem; }
+    .marque { font-size: 1.375rem; }
+    .pied .marque { font-size: 1.2rem; }
+    /* clamp : les espaces se resserrent quand la place manque, car certaines langues sont plus longues */
+    .entete .container { gap: clamp(.75rem, 2.2vw, 2rem); }
+    .menu { flex: 1; display: flex; gap: clamp(1rem, 1.8vw, 1.6rem); white-space: nowrap; }
+    .entete-actions { display: flex; align-items: center; gap: .9rem; white-space: nowrap; }
+    .menu a, .lien-simple { padding: .6rem 0; color: var(--noir); text-decoration: none; }
+    .lien-simple { padding: .6rem .4rem; }
+    .menu a:hover, .menu a[aria-current], .lien-simple:hover, .lien-simple[aria-current] { box-shadow: inset 0 -3px 0 var(--ciel); }
+    .menu a[aria-current] { font-weight: 600; }
+    .rond { position: relative; display: flex; align-items: center; justify-content: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; color: var(--noir); text-decoration: none; }
+    .rond:hover { background: var(--peche-clair); }
+    .rond .pastille { position: absolute; top: 0; right: 0; }
+
+    .menu-mobile, .bouton-carte { display: none; }
+    .pied { padding-bottom: 2.25rem; }
+    .remonter { bottom: 1.5rem; }
+
+    .puces { flex-wrap: wrap; margin: 0; padding: 0; }
+    .defile { grid-template-columns: repeat(4, 1fr); }
+
+    /* accueil : le texte à gauche, les immeubles à droite, un peu plus larges que leur colonne */
+    .accueil .container { display: grid; grid-template-columns: 1.08fr 1fr; gap: 2.5rem; }
+    .accueil-texte { justify-content: center; gap: 1.5rem; padding: 3.5rem 0 4rem; }
+    .accueil p { font-size: 1.25rem; }
+    .accueil-image { align-self: end; width: 114%; max-width: none; padding-top: 1.75rem; }
+    .titre-lien { margin-bottom: 2rem; }
+    .quartier .container { grid-template-columns: 1fr 1.7fr; gap: 4rem; }
+    .appel .container { padding-right: 6.5rem; }            /* la flèche ne passe pas sur le bouton */
+
+    /* annonces : les cartes à gauche, le plan de Paris à droite, qui reste visible */
+    .recherche { grid-template-columns: minmax(0, 1fr) 22rem; gap: 2rem; align-items: start; }
+    .plan-cote { display: block; order: 2; position: sticky; top: 6.5rem; padding: 1.25rem; border-radius: 1.1rem; box-shadow: var(--ombre); }
+
+    .fiche { grid-template-columns: minmax(0, 1fr) 22rem; gap: 3rem; align-items: start; }
+    .contact { position: sticky; top: 6.5rem; }
+}
+
+
+/* ---------- 12. Mouvement ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+/* certaines personnes désactivent les animations dans leur téléphone ou leur ordinateur */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+}

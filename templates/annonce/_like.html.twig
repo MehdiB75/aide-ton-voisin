@@ -1,0 +1,16 @@
+{# Bouton "j'aime". Fonctionne sans JavaScript ; avec, la page ne se recharge pas (app.js). #}
+{% set total = annonce.likes|length %}
+{% if not app.user or annonce.user == app.user %}
+	{# visiteur, ou auteur de l'annonce : on montre le total, sans bouton #}
+	<span class="like">{{ include('annonce/_coeur.html.twig') }} {{ total }} <span class="sr-only">{{ "j'aime"|trans }}</span></span>
+{% else %}
+	{# aime vaut true si le membre connecté est dans la liste des "j'aime" de l'annonce #}
+	{% set aime = app.user in annonce.likes %}
+	<form method="post" action="{{ path('app_annonce_like', {id: annonce.id}) }}" class="form-like">
+		{# jeton CSRF : prouve que le clic vient bien de notre site #}
+		<input type="hidden" name="_token" value="{{ csrf_token('like' ~ annonce.id) }}">
+		<button class="like" aria-pressed="{{ aime ? 'true' : 'false' }}">
+			{{ include('annonce/_coeur.html.twig') }} <span class="total">{{ total }}</span> <span class="sr-only">{{ "j'aime"|trans }} : {{ annonce.title|trans({}, 'contenu') }}</span>
+		</button>
+	</form>
+{% endif %}

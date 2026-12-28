@@ -1,0 +1,22 @@
+{# Toutes les catégories, avec leur nombre d'annonces #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Les catégories'|trans }} - Aide ton voisin{% endblock %}
+
+{% block content %}
+	<h1>{{ 'Les catégories'|trans }}</h1>
+	<ul class="categories">
+		{% for category in categories %}
+			<li>
+				<a href="{{ path('app_category_show', {id: category.id}) }}">
+					{{ include('layout/_icone.html.twig', {nom: icone_categorie(category), taille: 28}) }}
+					{{ category.name|trans({}, 'contenu') }}
+					<span>{{ '%count% annonce|%count% annonces'|trans({'%count%': category.annonces|length}) }}</span>
+				</a>
+			</li>
+		{# dans un for, else s'affiche quand la liste est vide #}
+		{% else %}
+			<li>{{ 'Aucune catégorie pour le moment.'|trans }}</li>
+		{% endfor %}
+	</ul>
+{% endblock %}

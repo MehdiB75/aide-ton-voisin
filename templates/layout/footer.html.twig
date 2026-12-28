@@ -1,0 +1,20 @@
+{# Pied de page de toutes les pages. Sur téléphone, c'est ici qu'on trouve Le concept et Contact. #}
+<footer class="pied">
+	<div class="container">
+		<a class="marque" href="{{ path('app_home') }}">
+			<img src="{{ asset('assets/img/logo.svg') }}" alt="" width="40" height="40">
+			Aide ton voisin
+		</a>
+		<ul>
+			<li><a href="{{ path('app_concept') }}">{{ 'Le concept'|trans }}</a></li>
+			<li><a href="{{ path('app_category_index') }}">{{ 'Les catégories'|trans }}</a></li>
+			<li><a href="{{ path('app_contact') }}">{{ 'Contact'|trans }}</a></li>
+			{# #donnees et #cookies : la page s'ouvre directement au bon paragraphe #}
+			<li><a href="{{ path('app_legal') }}">{{ 'Mentions légales'|trans }}</a></li>
+			<li><a href="{{ path('app_legal') }}#donnees">{{ 'Données personnelles'|trans }}</a></li>
+			<li><a href="{{ path('app_legal') }}#cookies">{{ 'Cookies'|trans }}</a></li>
+		</ul>
+		{# 'now'|date('Y') : l'année en cours, mise à jour toute seule #}
+		<p>&copy; 2023 - {{ 'now'|date('Y') }} BCHINI Mehdi</p>
+	</div>
+</footer>

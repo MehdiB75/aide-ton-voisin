@@ -1,0 +1,10 @@
+{#
+	Photo de profil, ou première lettre du prénom sur un rond de couleur. Variable : membre.
+	Le prénom est toujours écrit à côté, d'où le alt vide.
+#}
+{% if membre.photo %}
+	<img class="avatar" src="{{ asset('uploads/profils/' ~ membre.photo) }}" alt="" width="40" height="40" loading="lazy">
+{% else %}
+	{# id % 4 : le reste de la division par 4 donne 0, 1, 2 ou 3, soit quatre couleurs possibles #}
+	<span class="avatar avatar-{{ membre.id % 4 }}" aria-hidden="true">{{ membre.firstname|slice(0, 1)|upper }}</span>
+{% endif %}

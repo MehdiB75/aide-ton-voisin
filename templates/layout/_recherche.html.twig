@@ -1,0 +1,24 @@
+{#
+	La barre de recherche, la même sur l'accueil et sur la page des annonces.
+	Variables, toutes facultatives : texte, district et category (la recherche en cours).
+	method="get" : la recherche s'écrit dans l'adresse (/annonce/?q=perceuse&arrondissement=11),
+	on peut donc la mettre en favori ou l'envoyer à quelqu'un.
+#}
+<form class="barre-recherche" method="get" action="{{ path('app_annonce_index') }}" role="search">
+	<div class="champ">
+		<label for="q">{{ 'Un service'|trans }}</label>
+		<input id="q" name="q" type="search" value="{{ texte ?? '' }}" maxlength="100" placeholder="{{ 'Une perceuse, un cours…'|trans }}">
+	</div>
+	<div class="champ">
+		<label for="arrondissement">{{ 'Où ?'|trans }}</label>
+		<select id="arrondissement" name="arrondissement">
+			<option value="">{{ 'Tout Paris'|trans }}</option>
+			{% for numero in 1..20 %}
+				<option value="{{ numero }}" {% if numero == (district ?? null) %}selected{% endif %}>{{ arrondissement(numero) }}</option>
+			{% endfor %}
+		</select>
+	</div>
+	{# champ caché : la catégorie déjà choisie n'est pas perdue quand on lance une recherche #}
+	{% if category ?? null %}<input type="hidden" name="categorie" value="{{ category.id }}">{% endif %}
+	<button class="btn btn-primary">{{ include('layout/_icone.html.twig', {nom: 'loupe'}) }} {{ 'Chercher'|trans }}</button>
+</form>

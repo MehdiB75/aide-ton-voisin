@@ -1,0 +1,12 @@
+/* Les couleurs du site dans l'administration (EasyAdmin).
+   EasyAdmin range ses couleurs dans des variables : il suffit de les remplacer.
+   Ce fichier est chargé par DashboardController::configureAssets(). */
+:root {
+    --color-primary: #8A4B3A;               /* brun : boutons, élément choisi dans le menu */
+    --link-color: #8A4B3A;
+    --sidebar-bg: #FEF4EE;                  /* pêche pâle : fond du menu de gauche */
+    --sidebar-menu-active-item-bg: #FBD9C6; /* pêche : page en cours */
+}
+
+/* un mot ou un nom très long passe à la ligne au lieu de sortir du tableau */
+.datagrid td { overflow-wrap: anywhere; }

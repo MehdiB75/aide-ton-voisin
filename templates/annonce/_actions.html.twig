@@ -1,0 +1,9 @@
+{# Boutons réservés à l'auteur de l'annonce et aux administrateurs (voir AnnonceVoter) #}
+<div class="actions">
+	<a class="btn btn-sm btn-outline-primary" href="{{ path('app_annonce_edit', {id: annonce.id}) }}" aria-label="{{ "Modifier l'annonce"|trans }} : {{ annonce.title|trans({}, 'contenu') }}">{{ 'Modifier'|trans }}</a>
+	{# Supprimer est un formulaire et non un lien : personne ne peut effacer une annonce avec une simple adresse #}
+	<form method="post" action="{{ path('app_annonce_delete', {id: annonce.id}) }}" data-question="{{ 'Supprimer cette annonce ?'|trans }}" onsubmit="return confirm(this.dataset.question);">
+		<input type="hidden" name="_token" value="{{ csrf_token('delete' ~ annonce.id) }}">
+		<button class="btn btn-sm btn-outline-danger" aria-label="{{ "Supprimer l'annonce"|trans }} : {{ annonce.title|trans({}, 'contenu') }}">{{ 'Supprimer'|trans }}</button>
+	</form>
+</div>

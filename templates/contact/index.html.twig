@@ -1,0 +1,14 @@
+{# Le formulaire de contact, ouvert à tous (ContactController). contact_email vient de config/services.yaml #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Contact'|trans }} - Aide ton voisin{% endblock %}
+{% block description %}{{ "Une question ou une idée pour Aide ton voisin, le site d'entraide gratuite entre voisins parisiens ? Écris-nous avec le formulaire de contact."|trans }}{% endblock %}
+
+{% block content %}
+	<div class="formulaire">
+		<h1>{{ 'Nous contacter'|trans }}</h1>
+		<p>{{ 'Une question ? Une idée ? Écris-nous avec ce formulaire ou à l\'adresse <a href="mailto:%email%">%email%</a>. Aide ton voisin est un site collaboratif, nous sommes ouverts à toutes tes suggestions.'|trans({'%email%': contact_email|e})|raw }}</p>
+		<p class="note mb-3">{{ 'Tous les champs sont obligatoires.'|trans }}</p>
+		{{ form(form) }}
+	</div>
+{% endblock %}

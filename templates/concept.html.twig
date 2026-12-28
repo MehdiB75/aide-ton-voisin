@@ -1,0 +1,32 @@
+{# La page "Le concept", ouverte à tous #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ "Le concept : l'entraide entre voisins à Paris"|trans }} - Aide ton voisin{% endblock %}
+{% block description %}{{ 'Comment fonctionne Aide ton voisin ? Des bénévoles proposent gratuitement leur aide aux habitants de leur arrondissement : bricolage, devoirs, sport, prêt de matériel.'|trans }}{% endblock %}
+
+{% block content %}
+	<div class="texte">
+		<h1>{{ 'Le concept'|trans }}</h1>
+		<p class="chapeau">{{ "Aide ton voisin est une plateforme d'échange de services et d'entraide entre voisins parisiens. Des bénévoles proposent gratuitement leur aide aux habitants de leur quartier."|trans }}</p>
+		<ul>
+			<li>{{ "Besoin d'un coup de main pour régler un problème de plomberie ?"|trans }}</li>
+			<li>{{ 'Envie de te remettre au sport sans payer un abonnement à la salle ?'|trans }}</li>
+			<li>{{ 'Ton enfant a besoin de se remettre à niveau en mathématiques ?'|trans }}</li>
+		</ul>
+		<p>{{ "Tu trouveras un bon samaritain prêt à t'aider !"|trans }}</p>
+
+		<h2>{{ 'Notre objectif'|trans }}</h2>
+		<p>{{ "Mettre en relation les habitants d'un même quartier, pour dynamiser l'entraide locale et faire des économies. Pourquoi payer pour un service quand une âme charitable, tout près de chez toi, est disponible pour te donner un coup de main ?"|trans }}</p>
+		<p>{{ "De nombreux services et activités sont proposés gratuitement par tes voisins. N'attends plus pour rejoindre la communauté."|trans }}</p>
+
+		<p class="actions">
+			{# les boutons changent selon que l'on est connecté ou non #}
+			{% if app.user %}
+				<a class="btn btn-primary" href="{{ path('app_annonce_index') }}">{{ 'Je découvre les annonces'|trans }}</a>
+			{% else %}
+				<a class="btn btn-primary" href="{{ path('app_register') }}">{{ "Je m'inscris"|trans }}</a>
+				<a class="btn btn-outline-primary" href="{{ path('app_login') }}">{{ 'Je me connecte'|trans }}</a>
+			{% endif %}
+		</p>
+	</div>
+{% endblock %}

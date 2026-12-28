@@ -1,0 +1,16 @@
+{# Modifier une annonce (AnnonceController::edit) : le même formulaire, déjà rempli #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ "Modifier l'annonce"|trans }} - Aide ton voisin{% endblock %}
+
+{% block content %}
+	<div class="formulaire">
+		<p><a href="{{ path('app_annonce_show', {id: annonce.id}) }}">{{ "Retour à l'annonce"|trans }}</a></p>
+		<h1>{{ "Modifier l'annonce"|trans }}</h1>
+		<p class="note mb-3">{{ 'Tous les champs sont obligatoires, sauf la photo.'|trans }}</p>
+		{% if annonce.photo %}
+			<img class="annonce-photo" src="{{ asset('uploads/annonces/' ~ annonce.photo) }}" alt="{{ "Photo actuelle de l'annonce"|trans }}">
+		{% endif %}
+		{{ include('annonce/_form.html.twig') }}
+	</div>
+{% endblock %}

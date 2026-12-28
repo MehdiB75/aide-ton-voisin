@@ -1,0 +1,112 @@
+{#
+	La page d'accueil, ouverte à tous.
+	Variables envoyées par HomeController::index : annonces (les 4 dernières),
+	totaux (nombre d'annonces par arrondissement) et total (nombre d'annonces en tout).
+#}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Entraide gratuite entre voisins à Paris'|trans }} - Aide ton voisin{% endblock %}
+{% block description %}{{ "Trouve un coup de main gratuit près de chez toi, dans les 20 arrondissements de Paris : aide aux devoirs, petits travaux, prêt de matériel, garde d'animaux."|trans }}{% endblock %}
+
+{% block donnees_structurees %}
+	{# dit à Google le nom du site à afficher dans ses résultats #}
+	<script type="application/ld+json">
+		{{ {
+			'@context': 'https://schema.org',
+			'@type': 'WebSite',
+			'name': 'Aide ton voisin',
+			'url': url('app_home'),
+			'inLanguage': app.request.locale
+		}|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG'))|raw }}
+	</script>
+{% endblock %}
+
+{# "body" et non "content" : les bandes de couleur prennent toute la largeur de l'écran #}
+{% block body %}
+	{# ----- 1. Le titre, la recherche et le dessin des immeubles ----- #}
+	<section class="accueil">
+		<div class="container">
+			<div class="accueil-texte">
+				{# nowrap : "as-tu" n'est jamais coupé en deux lignes ; raw : cette traduction contient du HTML #}
+				<h1>{{ 'De quoi <span class="text-nowrap">as-tu</span> besoin ?'|trans|raw }}</h1>
+				<p>{{ 'Tes voisins te donnent un coup de main, gratuitement, dans les 20 arrondissements de Paris.'|trans }}</p>
+				{{ include('layout/_recherche.html.twig') }}
+				{# trois recherches toutes prêtes : icône, texte affiché, mot cherché (dans la langue de la page) #}
+				<div class="puces">
+					{% for puce in [
+						['materiel', 'Emprunter un outil', 'matériel'],
+						['devoirs', 'Aide aux devoirs', 'devoirs'],
+						['animaux', 'Garder un animal', 'animaux']
+					] %}
+						<a class="puce" href="{{ path('app_annonce_index', {q: puce[2]|trans}) }}">{{ include('layout/_icone.html.twig', {nom: puce[0]}) }} {{ puce[1]|trans }}</a>
+					{% endfor %}
+				</div>
+			</div>
+			<img class="accueil-image" src="{{ asset('assets/img/immeubles.svg') }}" alt="{{ "Des voisins à leurs fenêtres se passent un panier de pain et de légumes d'un immeuble à l'autre"|trans }}" width="920" height="780">
+		</div>
+	</section>
+
+	{# ----- 2. Les dernières annonces, visibles même sans compte ----- #}
+	{% if annonces %}
+		<section class="container bloc">
+			<div class="titre-lien">
+				<h2>{{ 'Ils proposent leur aide en ce moment'|trans }}</h2>
+				<a href="{{ path('app_annonce_index') }}">{{ "Voir l'annonce|Voir les %count% annonces"|trans({'%count%': total}) }} {{ include('layout/_icone.html.twig', {nom: 'fleche', taille: 20}) }}</a>
+			</div>
+			<div class="cartes defile">
+				{% for annonce in annonces %}
+					{{ include('annonce/_carte.html.twig', {niveau: 'h3'}) }}
+				{% endfor %}
+			</div>
+			{% if not app.user %}
+				<p class="invitation">{{ 'Pour lire une annonce et contacter un voisin, <a href="%lien%">inscris-toi</a>. C\'est gratuit.'|trans({'%lien%': path('app_register')})|raw }}</p>
+			{% endif %}
+		</section>
+	{% endif %}
+
+	{# ----- 3. La carte de Paris ----- #}
+	<section class="quartier">
+		<div class="container bloc">
+			<div>
+				<h2>{{ "Qui peut t'aider dans ton quartier ?"|trans }}</h2>
+				<p>{{ 'Clique sur ton arrondissement pour voir ses annonces. Plus il est foncé, plus il y en a.'|trans }}</p>
+				{# la même chose avec une liste, plus facile au clavier ou sur un petit écran #}
+				<form method="get" action="{{ path('app_annonce_index') }}" class="choix">
+					<label for="quartier">{{ 'Ou choisis dans la liste'|trans }}</label>
+					<select id="quartier" name="arrondissement" class="custom-select">
+						{% for numero in 1..20 %}<option value="{{ numero }}">{{ arrondissement(numero) }}</option>{% endfor %}
+					</select>
+					<button class="btn btn-primary">{{ 'Voir'|trans }}</button>
+				</form>
+			</div>
+			<div>{{ include('layout/_plan.html.twig') }}</div>
+		</div>
+	</section>
+
+	{# ----- 4. Les témoignages ----- #}
+	<section class="container bloc">
+		<h2>{{ 'Ils se sont donné un coup de main'|trans }}</h2>
+		<div class="temoignages">
+			{# chaque ligne : la citation, puis la personne #}
+			{% for citation in [
+				['Elle a aidé mon fils à se réconcilier avec les mathématiques !', 'Sylvie, à propos de Margaux'],
+				['Pourquoi payer pour un service quand un de tes voisins peut te dépanner ?', 'Jean-Pierre'],
+				['Il a réparé ma fuite de robinet et m\'a fait économiser une belle somme.', 'Jenny, à propos de Brahim']
+			] %}
+				<figure>
+					<blockquote>{{ '«&nbsp;%texte%&nbsp;»'|trans({'%texte%': citation[0]|trans|e})|raw }}</blockquote>
+					<figcaption>{{ citation[1]|trans }}</figcaption>
+				</figure>
+			{% endfor %}
+		</div>
+		<p class="note">{{ "Témoignages d'exemple, prénoms fictifs."|trans }}</p>
+	</section>
+
+	{# ----- 5. L'appel à publier. Un visiteur commence par s'inscrire. ----- #}
+	<section class="appel">
+		<div class="container">
+			<h2>{{ 'Et toi, que sais-tu faire ?'|trans }}</h2>
+			<a class="btn btn-noir btn-lg" href="{{ path(app.user ? 'app_annonce_new' : 'app_register') }}">{{ 'Proposer mon aide'|trans }}</a>
+		</div>
+	</section>
+{% endblock %}

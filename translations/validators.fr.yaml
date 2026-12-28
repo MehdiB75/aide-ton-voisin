@@ -1,0 +1,7 @@
+# Symfony a ses propres messages d'erreur, qui disent "vous".
+# Ici, on remplace ceux que nos formulaires peuvent afficher, pour tutoyer partout.
+# À gauche : le message d'origine de Symfony, en anglais. À droite : notre version.
+'The CSRF token is invalid. Please try to resubmit the form.': 'Cette page est restée ouverte trop longtemps. Envoie le formulaire une nouvelle fois.'
+'Please enter a valid email address.': 'Indique une adresse e-mail valide.'
+'Please select a valid file.': 'Choisis un fichier valide.'
+'The selected choice is invalid.': 'Ce choix n''existe pas.'

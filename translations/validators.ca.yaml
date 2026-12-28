@@ -1,0 +1,27 @@
+# Les messages d'erreur des formulaires, traduits en catalan. Les mots entre {{ }} sont remplacés par une valeur.
+
+# ----- Nos messages d'erreur, écrits dans src/Entity et src/Form -----
+'Un compte existe déjà avec cet e-mail.': 'Ja existeix un compte amb aquest correu electrònic.'
+'Donne un titre à ton annonce.': 'Posa un títol al teu anunci.'
+'Décris le service que tu proposes.': 'Descriu el servei que ofereixes.'
+'Choisis une catégorie.': 'Tria una categoria.'
+'Choisis un arrondissement.': 'Tria un districte.'
+'Paris compte 20 arrondissements : choisis de 1 à 20.': 'París té 20 districtes: tria de l''1 al 20.'
+'Indique un e-mail de contact.': 'Indica un correu de contacte.'
+'Écris ton message.': 'Escriu el teu missatge.'
+'Ton message est trop long : {{ limit }} caractères maximum.': 'El teu missatge és massa llarg: {{ limit }} caràcters com a màxim.'
+'Le mot de passe et la confirmation de mot de passe doivent être identiques': 'La contrasenya i la confirmació han de ser iguals.'
+'Choisis un mot de passe.': 'Tria una contrasenya.'
+'Ton mot de passe doit contenir au moins {{ limit }} caractères.': 'La teva contrasenya ha de tenir almenys {{ limit }} caràcters.'
+'Choisis une photo au format JPEG ou PNG.': 'Tria una foto en format JPEG o PNG.'
+'Cette photo est trop lourde : {{ limit }} Mo maximum.': 'Aquesta foto pesa massa: {{ limit }} MB com a màxim.'
+'Cette photo est trop grande : 30 millions de pixels maximum.': 'Aquesta foto és massa gran: 30 milions de píxels com a màxim.'
+'Cette photo est trop lourde pour le serveur.': 'Aquesta foto pesa massa per al servidor.'
+
+# ----- Messages de Symfony, réécrits pour tutoyer partout (à gauche : le texte d'origine, en anglais) -----
+'The CSRF token is invalid. Please try to resubmit the form.': 'Aquesta pàgina ha estat oberta massa estona. Torna a enviar el formulari.'
+'Please enter a valid email address.': 'Indica un correu electrònic vàlid.'
+'Please select a valid file.': 'Tria un fitxer vàlid.'
+'The selected choice is invalid.': 'Aquesta opció no existeix.'
+'This value should not be blank.': 'Aquest camp és obligatori.'
+'This value is not a valid email address.': 'Indica un correu electrònic vàlid.'

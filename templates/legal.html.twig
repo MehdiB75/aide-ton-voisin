@@ -1,0 +1,53 @@
+{#
+	Mentions légales. raw : ces textes contiennent des liens. Le texte français sert de clé de traduction :
+	si tu changes un paragraphe ici, change aussi la ligne correspondante dans translations/messages.*.yaml.
+	Les crédits photos sont obligatoires tant que ces photos sont affichées.
+#}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Mentions légales'|trans }} - Aide ton voisin{% endblock %}
+{% block description %}{{ 'Mentions légales, données personnelles et cookies du site Aide ton voisin.'|trans }}{% endblock %}
+
+{% block content %}
+	<div class="texte">
+		<h1>{{ 'Mentions légales'|trans }}</h1>
+		<p>{{ 'Aide ton voisin est un projet d\'études réalisé par BCHINI Mehdi. Le site n\'a aucun but commercial.'|trans|raw }}</p>
+		{# À COMPLÉTER avant une mise en ligne : nom et adresse de l'hébergeur #}
+
+		<h2 id="donnees">{{ 'Données personnelles'|trans }}</h2>
+		<p>{{ 'À l\'inscription, le site enregistre ton prénom, ton nom, ton e-mail et ton mot de passe, qui est chiffré. Ton e-mail n\'est jamais montré aux autres membres : les échanges passent par la messagerie du site. Les quatre dernières annonces apparaissent aussi sur l\'accueil, ouvert à tous : on y voit le titre, la catégorie, l\'arrondissement et la photo de l\'annonce, avec le prénom et la photo de profil de son auteur.'|trans|raw }}</p>
+		<p>{{ 'Tu peux ajouter une photo de profil et une photo par annonce : elles sont visibles par les membres, et sur l\'accueil pour les quatre dernières annonces. Tu peux les retirer à tout moment. Les informations cachées dans la photo, comme le lieu de prise de vue, sont effacées. Tes messages privés sont affichés seulement à toi et à ton correspondant. Tes «&nbsp;j\'aime&nbsp;» apparaissent sous forme de total, sans ton nom.'|trans|raw }}</p>
+		<p>{{ 'Ces informations servent uniquement à faire fonctionner le site. Tu peux demander leur correction ou leur suppression depuis la page <a href="%lien%">Contact</a>.'|trans({'%lien%': path('app_contact')})|raw }}</p>
+
+		<p>{{ 'Si tu choisis «&nbsp;Continuer avec Google&nbsp;», Google nous transmet ton prénom, ton nom, ton e-mail et un identifiant qui sert à te reconnaître. Le site ne voit jamais ton mot de passe Google.'|trans|raw }}</p>
+
+		<h2 id="cookies">{{ 'Cookies'|trans }}</h2>
+		<p>{{ 'Le site utilise un cookie indispensable pour te garder connecté, et un autre pour se souvenir de la langue que tu as choisie. Il n\'y a ni publicité, ni mesure d\'audience.'|trans|raw }}</p>
+
+		<h2 id="credits">{{ 'Crédits photos'|trans }}</h2>
+		<p>{{ 'Les membres de démonstration n\'existent pas : leurs portraits sont générés par une IA (collection <a href="https://github.com/faker-js/assets-person-portrait">faker-js</a>, licence CC0). Les illustrations (immeubles et catégories) ont été dessinées pour ce site, avec l\'aide d\'une IA. La photo de tasse de café est sous licence CC0. Le contour des arrondissements vient du projet <a href="https://github.com/codeforgermany/click_that_hood">Click That \'Hood</a>.'|trans|raw }}</p>
+		<p>{{ 'Des annonces de démonstration sont illustrées par ces photos, réduites et parfois recadrées à l\'affichage, sous licence <a href="https://creativecommons.org/licenses/by/2.0/deed.%langue%">CC BY 2.0</a>&nbsp;:'|trans({'%langue%': app.request.locale})|raw }}</p>
+		<ul>
+			{# une ligne par photo : titre, auteur, adresse de la photo #}
+			{% for credit in [
+				['Wood furniture', 'Anugerah Jati', 'https://www.flickr.com/photos/indonesia-furniture/9476704985'],
+				['Dog Park', 'dave.see', 'https://www.flickr.com/photos/dave_see/5652496789'],
+				['cat face on', 'Screaming Bertha', 'https://www.flickr.com/photos/46785529@N00/422908475'],
+				['Sans titre', 'Christy', 'https://www.flickr.com/photos/cbaugh/4568750899'],
+				['0428TL', 'Pistols Drawn', 'https://www.flickr.com/photos/pistolsdrawn/2450912715'],
+				['IMG_1015', 'miguelb', 'https://www.flickr.com/photos/mig/7260607196'],
+				['#almond #croissant #schubert #sanfrancisco', 'Mighty Travels', 'https://www.flickr.com/photos/96223380@N02/12727067044'],
+				['fight with tools', 'Mark', 'https://www.flickr.com/photos/eggrole/5599277188'],
+				['Käse (Tessin)', 'barockschloss', 'https://www.flickr.com/photos/barockschloss/15072102032'],
+				['IMG_4372', 'Mariposa Veterinary Wellness Center in Lenexa, KS', 'https://www.flickr.com/photos/mariposavet/20641951921'],
+				['OpenBeacon development setup.', 'makototakeuchi', 'https://www.flickr.com/photos/makototakeuchi/7775526472'],
+				['IMG_4369', 'DenisHennessy', 'https://www.flickr.com/photos/dhennessy/4540019497'],
+				['Sans titre', 'LinaMon', 'https://www.flickr.com/photos/linamon/2975037705'],
+				['Petunia Power', 'Gail Frederick', 'https://www.flickr.com/photos/galfred/4595426597'],
+				['UDLL-handicap-accessible-kitchen-sink', 'Joffre Essley', 'https://www.flickr.com/photos/homesower/8394124620']
+			] %}
+				<li><a href="{{ credit[2] }}">{{ credit[0] == 'Sans titre' ? 'Sans titre'|trans : credit[0] }}</a>, {{ 'par'|trans }} {{ credit[1] }}</li>
+			{% endfor %}
+		</ul>
+	</div>
+{% endblock %}

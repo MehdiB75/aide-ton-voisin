@@ -1,0 +1,60 @@
+<!doctype html>
+<!--
+	La page affichée sans réseau (voir sw.js).
+	Son style, son dessin et ses traductions sont dans ce fichier : hors ligne, elle ne peut rien charger d'autre.
+-->
+<html lang="fr">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="robots" content="noindex">
+		<meta name="theme-color" content="#FDE9DE">
+		<title>Pas de connexion - Aide ton voisin</title>
+		<style>
+			body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #FDE9DE; color: #434955; font: 1.0625rem/1.5 Rubik, system-ui, sans-serif; text-align: center; }
+			main { max-width: 24rem; padding: 2rem 1.5rem; }
+			h1 { margin: 1.5rem 0 .75rem; color: #14161A; font-size: 1.9rem; line-height: 1.12; }
+			p { margin: 0 0 1.5rem; }
+			a { display: inline-block; padding: .8rem 1.6rem; border-radius: 1.5rem; background: #A9DAF2; color: #14161A; font-weight: 600; text-decoration: none; }
+			a:hover { background: #DAEEF8; }
+			a:focus-visible { outline: 3px solid #14161A; outline-offset: 3px; }
+		</style>
+	</head>
+	<body>
+		<main>
+			<svg width="96" height="96" viewBox="0 0 32 32" aria-hidden="true">
+				<clipPath id="fond"><rect width="32" height="32" rx="8"/></clipPath>
+				<g clip-path="url(#fond)" fill="none" stroke-linecap="round">
+					<path d="M0 0H32V32H0Z" fill="#FBD9C6"/>
+					<path d="M-4 18H14" stroke="#8A4B3A" stroke-width="17"/>
+					<path d="M36 18H25" stroke="#A9DAF2" stroke-width="17"/>
+					<path d="M22 11.5H11M22 18H8M22 24.5H11" stroke="#A9DAF2" stroke-width="4"/>
+					<path d="M23 13L16 5.5" stroke="#A9DAF2" stroke-width="5"/>
+				</g>
+			</svg>
+			<h1 id="titre">Pas de connexion</h1>
+			<p id="texte">Vérifie ton Wi-Fi ou tes données mobiles, puis réessaie.</p>
+			<!-- href vide : recharge la page que tu voulais ouvrir -->
+			<a id="lien" href="">Réessayer</a>
+		</main>
+		<script>
+			// Les autres langues. Le français est déjà dans la page.
+			var textes = {
+				en: ['No connection', 'Check your Wi-Fi or mobile data, then try again.', 'Try again'],
+				es: ['Sin conexión', 'Comprueba el wifi o los datos móviles e inténtalo de nuevo.', 'Reintentar'],
+				ca: ['Sense connexió', 'Comprova el wifi o les dades mòbils i torna-ho a provar.', 'Torna-ho a provar']
+			};
+			// la langue choisie sur le site (cookie "langue"), sinon celles du navigateur, sinon l'anglais
+			var cookie = document.cookie.match(/(?:^|; )langue=(en|es|ca|fr)/);
+			var langue = cookie ? cookie[1] : navigator.languages.map(function (l) { return l.slice(0, 2); })
+				.find(function (l) { return l === 'fr' || textes[l]; }) || 'en';
+			if (textes[langue]) {
+				document.documentElement.lang = langue;
+				document.title = textes[langue][0] + ' - Aide ton voisin';
+				document.getElementById('titre').textContent = textes[langue][0];
+				document.getElementById('texte').textContent = textes[langue][1];
+				document.getElementById('lien').textContent = textes[langue][2];
+			}
+		</script>
+	</body>
+</html>

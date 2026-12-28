@@ -1,0 +1,34 @@
+{#
+	Toutes les icônes du site, dessinées en SVG : un trait, sans couleur propre.
+	Elles prennent la couleur du texte qui les entoure (currentColor, dans voisins.css).
+	Variables : nom (une ligne de la liste ci-dessous), taille en pixels (22 si on ne dit rien).
+	Exemple : include('layout/_icone.html.twig', {nom: 'loupe', taille: 24})
+	Chaque texte est un tracé : M = poser le crayon, L ou H ou V = trait droit, C ou A = courbe.
+#}
+{% set traces = {
+	loupe: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM16.2 16.2 21 21',
+	message: 'M4 5h16v11H10l-4 4v-4H4Z',
+	maison: 'M4 11 12 4l8 7v9h-5v-6H9v6H4Z',
+	liste: 'M4 5h7v6H4ZM13 5h7v6h-7ZM4 13h7v6H4ZM13 13h7v6h-7Z',
+	plus: 'M12 5v14M5 12h14',
+	profil: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4.500 20c.8-4 4-5.500 7.500-5.500s6.700 1.500 7.500 5.500',
+	haut: 'M12 20V5M5.500 11.500 12 5l6.500 6.500',
+	carte: 'M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2ZM9 4v14M15 6v14',
+	fleche: 'M5 12h14M13 6l6 6-6 6',
+	devoirs: 'M12 7C9.500 5 6.500 5 4 5.500V18c2.500-.5 5.500-.5 8 1.500 2.500-2 5.500-2 8-1.500V5.500C17.500 5 14.500 5 12 7ZM12 7v12.500',
+	langue: 'M4 5h11v8H9l-3 3v-3H4ZM18 9h2v8h-2v3l-3-3h-4',
+	globe: 'M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17ZM3.500 12h17M12 3.500c-5 5-5 12 0 17M12 3.500c5 5 5 12 0 17',
+	animaux: 'M8 5v2M16 5v2M5 11v2M19 11v2M12 11c-3 0-5.500 4-5.500 6.500S9 20 12 19s5.500 1 5.500-1.500S15 11 12 11Z',
+	enfants: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM9 10v.5M15 10v.5M8.500 14c1.800 2.500 5.200 2.500 7 0',
+	travaux: 'M14 6l4-2 2 2-2 4-2 .5L8 19l-3-3 8.500-8ZM5 5l4 4M15 15l4 4',
+	plomberie: 'M12 4s6 6.500 6 10.500a6 6 0 0 1-12 0C6 10.500 12 4 12 4Z',
+	materiel: 'M4 8h16v11H4ZM9 8V5h6v3M4 13h16',
+	sport: 'M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10',
+	cuisine: 'M5 11h14v4a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5ZM9 4v3M12 3v4M15 4v3',
+	demarches: 'M6 4h8l4 4v12H6ZM9 12h6M9 16h6',
+	informatique: 'M5 5h14v10H5ZM3 19h18',
+	jardinage: 'M12 20v-9M12 13C7 13 5 10 5 6c5 0 7 3 7 7ZM12 11c0-4 2-6 7-6 0 4-2 7-7 7',
+	musique: 'M9 18V6l10-2v12M9 18a2.500 2.500 0 1 1-2.500-2.500H9ZM19 16a2.500 2.500 0 1 1-2.500-2.500H19Z'
+} %}
+{# aria-hidden : l'icône est décorative, le texte ou l'aria-label du lien dit déjà tout #}
+<svg class="icone" viewBox="0 0 24 24" width="{{ taille|default(22) }}" height="{{ taille|default(22) }}" aria-hidden="true"><path d="{{ traces[nom] ?? traces.liste }}"/></svg>

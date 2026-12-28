@@ -1,0 +1,21 @@
+{# Ajouter, changer ou supprimer sa photo de profil (AccountPhotoController) #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Ma photo de profil'|trans }} - Aide ton voisin{% endblock %}
+
+{% block content %}
+	<div class="formulaire">
+		<p><a href="{{ path('app_account') }}">{{ 'Retour à mon compte'|trans }}</a></p>
+		<h1>{{ 'Ma photo de profil'|trans }}</h1>
+		<div class="avatar-grand">{{ include('layout/_avatar.html.twig', {membre: app.user}) }}</div>
+		<p>{{ "Ta photo apparaît à côté de tes messages et de tes annonces, y compris sur l'accueil du site quand ton annonce est parmi les dernières. Elle est recadrée en carré."|trans }}</p>
+		{{ form(form) }}
+
+		{% if app.user.photo %}
+			<form method="post" action="{{ path('app_account_photo_delete') }}">
+				<input type="hidden" name="_token" value="{{ csrf_token('supprimer-photo') }}">
+				<button class="btn btn-outline-danger">{{ 'Supprimer ma photo'|trans }}</button>
+			</form>
+		{% endif %}
+	</div>
+{% endblock %}

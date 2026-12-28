@@ -1,0 +1,98 @@
+{#
+	Le squelette commun à toutes les pages. Les autres modèles commencent par "extends 'base.html.twig'"
+	et remplissent les blocs (block) : title, description, content...
+#}
+{# Seules les pages publiques vont dans Google : la liste est dans SeoController #}
+{% set route = app.request.attributes.get('_route') %}
+{% set publique = route in constant('App\\Controller\\SeoController::PAGES_PUBLIQUES') %}
+<!doctype html>
+{# la langue de la page est choisie par src/EventListener/LangueListener.php #}
+<html lang="{{ app.request.locale }}">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<meta name="description" content="{% block description %}{{ "Aide ton voisin : l'entraide 100 % gratuite entre voisins parisiens. Devoirs, petits travaux, prêt de matériel, garde d'animaux..."|trans }}{% endblock %}">
+		{% if publique %}
+			{# adresse officielle de la page, sans autre paramètre que la langue #}
+			{% set officielle = url(route, app.request.query.has('lang') ? {lang: app.request.locale} : {}) %}
+			<link rel="canonical" href="{{ officielle }}">
+			{# la même page dans les autres langues : Google propose la bonne à chacun #}
+			{% for code in langues()|keys %}
+				<link rel="alternate" hreflang="{{ code }}" href="{{ url(route, {lang: code}) }}">
+			{% endfor %}
+			<link rel="alternate" hreflang="x-default" href="{{ url(route) }}">
+
+			{# aperçu quand on partage le lien (WhatsApp, Facebook, LinkedIn...) #}
+			<meta property="og:type" content="website">
+			<meta property="og:site_name" content="Aide ton voisin">
+			<meta property="og:locale" content="{{ {en: 'en_GB', es: 'es_ES', ca: 'ca_ES', fr: 'fr_FR'}[app.request.locale] }}">
+			<meta property="og:title" content="{{ block('title') }}">
+			<meta property="og:description" content="{{ block('description') }}">
+			<meta property="og:url" content="{{ officielle }}">
+			<meta property="og:image" content="{{ absolute_url(asset('assets/img/partage' ~ (app.request.locale == 'fr' ? '' : '-' ~ app.request.locale) ~ '.jpg')) }}">
+			<meta property="og:image:width" content="1200">
+			<meta property="og:image:height" content="630">
+			<meta property="og:image:alt" content="{{ "Aide ton voisin, l'entraide gratuite entre voisins à Paris"|trans }}">
+			<meta name="twitter:card" content="summary_large_image">
+		{% else %}
+			<meta name="robots" content="noindex">
+		{% endif %}
+		{# couleur de la barre du navigateur sur téléphone #}
+		<meta name="theme-color" content="#FDE9DE">
+
+		<title>{% block title %}Aide ton voisin{% endblock %}</title>
+
+		<link rel="icon" type="image/png" href="{{ asset('assets/img/favicon.png') }}">
+		<link rel="icon" type="image/svg+xml" href="{{ asset('assets/img/favicon.svg') }}">
+
+		{# l'application : son nom, ses couleurs et ses icônes sont dans public/manifest.webmanifest #}
+		<link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
+		{# l'iPhone prend son icône et son nom ici #}
+		<link rel="apple-touch-icon" href="{{ asset('assets/img/app/icone-iphone-180.png') }}">
+		<meta name="apple-mobile-web-app-title" content="Aide ton voisin">
+
+		<link rel="preload" href="{{ asset('assets/fonts/rubik.woff2') }}" as="font" type="font/woff2" crossorigin>
+		{% block stylesheet %}
+			<link href="{{ asset('assets/css/bootstrap.min.css') }}" rel="stylesheet">
+			<link href="{{ asset('assets/css/voisins.css') }}" rel="stylesheet">
+		{% endblock %}
+		{# sans JavaScript : la flèche et la carte de Paris sont toujours visibles, et le bouton "Carte" est inutile #}
+		<noscript><style>.remonter { visibility: visible; opacity: 1; } .plan-cote { display: block !important; } .bouton-carte { display: none !important; }</style></noscript>
+		{% block donnees_structurees %}{% endblock %}
+	</head>
+	<body id="haut">
+		{# visible seulement au clavier (touche Tab) : saute le menu #}
+		<a class="evitement" href="#contenu">{{ 'Aller au contenu'|trans }}</a>
+
+		{% block header %}{% include "layout/header.html.twig" %}{% endblock %}
+
+		<main id="contenu">
+			{# les messages de confirmation ajoutés par addFlash() dans les contrôleurs, traduits ici #}
+			{% block messages %}
+				{% for type, messages in app.flashes %}
+					{% for message in messages %}
+						<div class="container"><div class="alert alert-{{ type }} mt-4 mb-0" role="status">{{ message|trans }}</div></div>
+					{% endfor %}
+				{% endfor %}
+			{% endblock %}
+
+			{# body : toute la largeur de l'écran (accueil) ; content : une page classique, centrée #}
+			{% block body %}
+				<div class="container page">
+					{% block content %}{% endblock %}
+				</div>
+			{% endblock %}
+		</main>
+
+		{# flèche "haut de page" : app.js la montre après un écran de défilement #}
+		<a class="remonter" href="#haut" aria-label="{{ 'Remonter en haut de la page'|trans }}">{{ include('layout/_icone.html.twig', {nom: 'haut', taille: 24}) }}</a>
+
+		{% include "layout/footer.html.twig" %}
+		{% block menu_mobile %}{% include "layout/_menu_mobile.html.twig" %}{% endblock %}
+
+		{% block javascript %}
+			{# defer : le script attend que la page soit prête #}
+			<script src="{{ asset('assets/js/app.js') }}" defer></script>
+		{% endblock %}
+	</body>
+</html>

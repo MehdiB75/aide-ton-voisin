@@ -1,0 +1,28 @@
+{#
+	Le menu du téléphone, fixé en bas de l'écran, à portée de pouce.
+	Il est caché sur ordinateur (voir .menu-mobile dans voisins.css).
+#}
+{% set page = app.request.attributes.get('_route') %}
+{% set non_lus = messages_non_lus() %}
+<nav class="menu-mobile" aria-label="{{ 'Menu du téléphone'|trans }}">
+	<a href="{{ path('app_home') }}" {% if page == 'app_home' %}aria-current="page"{% endif %}>
+		{{ include('layout/_icone.html.twig', {nom: 'maison', taille: 25}) }} {{ 'Accueil'|trans }}
+	</a>
+	<a href="{{ path('app_annonce_index') }}" {% if page == 'app_annonce_index' %}aria-current="page"{% endif %}>
+		{{ include('layout/_icone.html.twig', {nom: 'liste', taille: 25}) }} {{ 'Annonces'|trans }}
+	</a>
+	{# le bouton principal, au centre et plus gros que les autres #}
+	<a class="publier" href="{{ path('app_annonce_new') }}" {% if page == 'app_annonce_new' %}aria-current="page"{% endif %}>
+		<span>{{ include('layout/_icone.html.twig', {nom: 'plus', taille: 28}) }}</span> {{ 'Publier'|trans }}
+	</a>
+	<a href="{{ path('app_message_index') }}" {% if page == 'app_message_index' %}aria-current="page"{% endif %}>
+		{{ include('layout/_icone.html.twig', {nom: 'message', taille: 25}) }} {{ 'Messages'|trans }}
+		{# sr-only : texte lu par les lecteurs d'écran, mais invisible #}
+		{% if non_lus %}<span class="pastille">{{ non_lus }}<span class="sr-only"> {{ 'non lu|non lus'|trans({'%count%': non_lus}) }}</span></span>{% endif %}
+	</a>
+	{# le même emplacement sert à se connecter, puis à ouvrir son compte #}
+	{% set compte = app.user ? 'app_account' : 'app_login' %}
+	<a href="{{ path(compte) }}" {% if page == compte %}aria-current="page"{% endif %}>
+		{{ include('layout/_icone.html.twig', {nom: 'profil', taille: 25}) }} {{ (app.user ? 'Profil' : 'Connexion')|trans }}
+	</a>
+</nav>

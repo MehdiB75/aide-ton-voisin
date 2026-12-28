@@ -1,0 +1,27 @@
+# Les messages d'erreur des formulaires, traduits en anglais. Les mots entre {{ }} sont remplacés par une valeur.
+
+# ----- Nos messages d'erreur, écrits dans src/Entity et src/Form -----
+'Un compte existe déjà avec cet e-mail.': 'An account already exists with this email.'
+'Donne un titre à ton annonce.': 'Give your listing a title.'
+'Décris le service que tu proposes.': 'Describe what you are offering.'
+'Choisis une catégorie.': 'Choose a category.'
+'Choisis un arrondissement.': 'Choose a district.'
+'Paris compte 20 arrondissements : choisis de 1 à 20.': 'Paris has 20 districts: choose from 1 to 20.'
+'Indique un e-mail de contact.': 'Enter a contact email.'
+'Écris ton message.': 'Write your message.'
+'Ton message est trop long : {{ limit }} caractères maximum.': 'Your message is too long: {{ limit }} characters maximum.'
+'Le mot de passe et la confirmation de mot de passe doivent être identiques': 'The password and its confirmation must match.'
+'Choisis un mot de passe.': 'Choose a password.'
+'Ton mot de passe doit contenir au moins {{ limit }} caractères.': 'Your password must be at least {{ limit }} characters long.'
+'Choisis une photo au format JPEG ou PNG.': 'Choose a JPEG or PNG photo.'
+'Cette photo est trop lourde : {{ limit }} Mo maximum.': 'This photo is too large: {{ limit }} MB maximum.'
+'Cette photo est trop grande : 30 millions de pixels maximum.': 'This photo is too big: 30 million pixels maximum.'
+'Cette photo est trop lourde pour le serveur.': 'This photo is too large for the server.'
+
+# ----- Messages de Symfony, réécrits pour tutoyer partout (à gauche : le texte d'origine, en anglais) -----
+'The CSRF token is invalid. Please try to resubmit the form.': 'This page has been open for too long. Please send the form again.'
+'Please enter a valid email address.': 'Please enter a valid email address.'
+'Please select a valid file.': 'Please select a valid file.'
+'The selected choice is invalid.': 'This choice does not exist.'
+'This value should not be blank.': 'This field is required.'
+'This value is not a valid email address.': 'Please enter a valid email address.'

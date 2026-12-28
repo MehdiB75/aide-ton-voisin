@@ -1,0 +1,13 @@
+{# Créer une annonce (AnnonceController::new) #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Nouvelle annonce'|trans }} - Aide ton voisin{% endblock %}
+
+{% block content %}
+	<div class="formulaire">
+		<h1>{{ 'Nouvelle annonce'|trans }}</h1>
+		<p>{{ 'Quel coup de main proposes-tu à tes voisins&nbsp;?'|trans|raw }}</p>
+		<p class="note mb-3">{{ 'Tous les champs sont obligatoires, sauf la photo.'|trans }}</p>
+		{{ include('annonce/_form.html.twig') }}
+	</div>
+{% endblock %}

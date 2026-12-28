@@ -1,0 +1,44 @@
+{#
+	En-tête affiché en haut de toutes les pages.
+	Sur téléphone, il ne reste que le logo et les langues : les liens passent dans _menu_mobile.html.twig, en bas de l'écran.
+#}
+{# le nom de la page en cours (exemple : app_contact), pour souligner son lien dans le menu #}
+{% set page = app.request.attributes.get('_route') %}
+<header class="entete">
+	<div class="container">
+		{# alt vide : le nom du site est écrit juste à côté du logo #}
+		<a class="marque" href="{{ path('app_home') }}">
+			<img src="{{ asset('assets/img/logo.svg') }}" alt="" width="46" height="46">
+			Aide ton voisin
+		</a>
+
+		<nav class="menu" aria-label="{{ 'Navigation principale'|trans }}">
+			{# une boucle : pour ajouter un lien, il suffit d'ajouter une ligne "nom de la route: texte" #}
+			{% for route, nom in {
+				app_annonce_index: 'Les annonces',
+				app_concept: 'Le concept',
+				app_contact: 'Contact'
+			} %}
+				<a href="{{ path(route) }}" {% if page == route %}aria-current="page"{% endif %}>{{ nom|trans }}</a>
+			{% endfor %}
+		</nav>
+
+		{{ include('layout/_langues.html.twig') }}
+
+		<div class="entete-actions">
+			{% if app.user %}
+				{# messages_non_lus() est écrite dans src/Twig/AppExtension.php #}
+				{% set non_lus = messages_non_lus() %}
+				<a class="rond" href="{{ path('app_message_index') }}" aria-label="{{ 'Mes messages'|trans }}{% if non_lus %}, {{ non_lus }} {{ 'non lu|non lus'|trans({'%count%': non_lus}) }}{% endif %}">
+					{{ include('layout/_icone.html.twig', {nom: 'message', taille: 25}) }}
+					{% if non_lus %}<span class="pastille">{{ non_lus }}</span>{% endif %}
+				</a>
+				<a class="rond" href="{{ path('app_account') }}" aria-label="{{ 'Mon compte'|trans }}, {{ app.user.firstname }}">{{ include('layout/_avatar.html.twig', {membre: app.user}) }}</a>
+				<a class="btn btn-primary" href="{{ path('app_annonce_new') }}">{{ include('layout/_icone.html.twig', {nom: 'plus', taille: 20}) }} {{ 'Publier'|trans }}</a>
+			{% else %}
+				<a class="lien-simple" href="{{ path('app_login') }}" {% if page == 'app_login' %}aria-current="page"{% endif %}>{{ 'Connexion'|trans }}</a>
+				<a class="btn btn-primary" href="{{ path('app_register') }}">{{ "S'inscrire"|trans }}</a>
+			{% endif %}
+		</div>
+	</div>
+</header>

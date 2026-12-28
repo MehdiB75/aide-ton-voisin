@@ -1,0 +1,33 @@
+{# Page d'erreur (visible seulement avec APP_ENV=prod) #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Erreur'|trans }} {{ status_code }} - Aide ton voisin{% endblock %}
+{% block messages %}{% endblock %}
+
+{# le membre connecté n'est pas toujours connu sur une page d'erreur : en-tête simplifié, sans menu du téléphone #}
+{% block menu_mobile %}{% endblock %}
+{% block header %}
+	<header class="entete">
+		<div class="container">
+			<a class="marque" href="{{ path('app_home') }}"><img src="{{ asset('assets/img/logo.svg') }}" alt="" width="46" height="46"> Aide ton voisin</a>
+			{{ include('layout/_langues.html.twig') }}
+		</div>
+	</header>
+{% endblock %}
+
+{% block content %}
+	<div class="texte">
+		{# 404 : page introuvable ; 403 : accès interdit ; le reste : une panne #}
+		{% if status_code == 404 %}
+			<h1>{{ "Cette page n'existe pas"|trans }}</h1>
+			<p class="chapeau">{{ "L'annonce a peut-être été supprimée par son auteur."|trans }}</p>
+		{% elseif status_code == 403 %}
+			<h1>{{ 'Accès réservé'|trans }}</h1>
+			<p class="chapeau">{{ "Tu n'as pas le droit de faire cette action. Seul l'auteur d'une annonce peut la modifier ou la supprimer."|trans }}</p>
+		{% else %}
+			<h1>{{ 'Un problème est survenu'|trans }}</h1>
+			<p class="chapeau">{{ 'Réessaie dans quelques minutes.'|trans }}</p>
+		{% endif %}
+		<a class="btn btn-primary" href="{{ path('app_home') }}">{{ "Retour à l'accueil"|trans }}</a>
+	</div>
+{% endblock %}

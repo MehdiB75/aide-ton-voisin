@@ -1,0 +1,45 @@
+{#
+	La page d'une annonce, réservée aux membres. Variable : annonce.
+	trans({}, 'contenu') : traduit les catégories et les annonces d'exemple (translations/contenu.*.yaml).
+	Une annonce écrite par un membre n'y est pas : elle s'affiche telle quelle.
+#}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ annonce.title|trans({}, 'contenu') }} - Aide ton voisin{% endblock %}
+
+{% block content %}
+	<p><a href="{{ path('app_annonce_index') }}">{{ 'Retour aux annonces'|trans }}</a></p>
+
+	{# deux colonnes sur ordinateur : l'annonce à gauche, le contact à droite #}
+	<div class="fiche">
+		<div>
+			{% if annonce.photo %}
+				<img class="annonce-photo" src="{{ asset('uploads/annonces/' ~ annonce.photo) }}" alt="{{ "Photo de l'annonce"|trans }}">
+			{% else %}
+				{# alt vide : l'illustration de la catégorie n'apporte pas d'information #}
+				<img class="annonce-photo" src="{{ asset('assets/img/' ~ image_categorie(annonce.category)) }}" alt="">
+			{% endif %}
+			<p class="carte-infos">
+				{{ include('layout/_plaque.html.twig', {numero: annonce.district}) }}
+				<a href="{{ path('app_annonce_index', {categorie: annonce.category.id}) }}">{{ annonce.category.name|trans({}, 'contenu') }}</a>
+			</p>
+			<h1>{{ annonce.title|trans({}, 'contenu') }}</h1>
+			{# nl2br : garde les retours à la ligne tapés par le membre #}
+			<p class="chapeau">{{ annonce.content|trans({}, 'contenu')|nl2br }}</p>
+		</div>
+
+		<div class="contact">
+			<span class="membre">{{ include('layout/_avatar.html.twig', {membre: annonce.user}) }} <span>{{ 'Proposé gratuitement par'|trans }} <strong>{{ annonce.user.firstname }}</strong></span></span>
+			{# les échanges passent seulement par la messagerie du site : aucun e-mail n'est affiché #}
+			{% if annonce.user != app.user %}
+				<a class="btn btn-primary btn-block" href="{{ path('app_message_show', {id: annonce.user.id, annonce: annonce.id}) }}">{{ 'Envoyer un message'|trans }}</a>
+			{% endif %}
+			{{ include('annonce/_like.html.twig') }}
+
+			{# ANNONCE_GERER : l'auteur ou un administrateur, voir src/Security/Voter/AnnonceVoter.php #}
+			{% if is_granted('ANNONCE_GERER', annonce) %}
+				{{ include('annonce/_actions.html.twig') }}
+			{% endif %}
+		</div>
+	</div>
+{% endblock %}

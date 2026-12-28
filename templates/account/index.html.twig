@@ -1,0 +1,35 @@
+{# "Mon compte" : app.user est le membre connecté, disponible dans toutes les pages Twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Mon compte'|trans }} - Aide ton voisin{% endblock %}
+
+{% block content %}
+	<h1 class="membre">{{ include('layout/_avatar.html.twig', {membre: app.user}) }} {{ 'Bonjour %prenom%'|trans({'%prenom%': app.user.firstname}) }}</h1>
+	<p class="actions">
+		<a class="btn btn-primary" href="{{ path('app_annonce_new') }}">{{ include('layout/_icone.html.twig', {nom: 'plus', taille: 20}) }} {{ 'Publier une annonce'|trans }}</a>
+		<a class="btn btn-outline-primary" href="{{ path('app_message_index') }}">{{ 'Mes messages'|trans }}</a>
+		<a class="btn btn-outline-primary" href="{{ path('app_account_photo') }}">{{ (app.user.photo ? 'Changer ma photo' : 'Ajouter ma photo')|trans }}</a>
+		<a class="btn btn-outline-primary" href="{{ path('app_account_password') }}">{{ (app.user.password ? 'Modifier mon mot de passe' : 'Choisir mon mot de passe')|trans }}</a>
+		{# seulement si le compte n'est pas encore relié à Google #}
+		{% if not app.user.googleId %}{{ include('security/_google.html.twig', {texte: 'Relier mon compte Google'}) }}{% endif %}
+		{# visible seulement par les administrateurs #}
+		{% if is_granted('ROLE_ADMIN') %}
+			<a class="btn btn-outline-primary" href="{{ path('admin') }}">{{ 'Administration'|trans }}</a>
+		{% endif %}
+		<a class="btn btn-outline-primary" href="{{ path('app_logout') }}">{{ 'Me déconnecter'|trans }}</a>
+	</p>
+
+	<h2 class="mt-5 mb-4">{{ 'Mes annonces'|trans }} ({{ app.user.annonces|length }})</h2>
+	{% if app.user.annonces|length %}
+		<div class="cartes">
+			{% for annonce in app.user.annonces %}
+				{# embed : la même carte qu'ailleurs, mais on remplace son bloc "pied" par les boutons de l'auteur #}
+				{% embed 'annonce/_carte.html.twig' with {niveau: 'h3'} %}
+					{% block pied %}{{ include('annonce/_actions.html.twig') }}{% endblock %}
+				{% endembed %}
+			{% endfor %}
+		</div>
+	{% else %}
+		<div class="vide"><p>{{ "Tu n'as pas encore d'annonce. Que pourrais-tu proposer à tes voisins ?"|trans }}</p></div>
+	{% endif %}
+{% endblock %}

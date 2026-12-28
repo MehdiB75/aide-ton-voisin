@@ -1,0 +1,39 @@
+{# La connexion. Le mot de passe est vérifié dans src/Security/LoginFormAuthenticator.php #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Connexion'|trans }} - Aide ton voisin{% endblock %}
+
+{% block content %}
+	<div class="formulaire">
+		<h1>{{ 'Connexion'|trans }}</h1>
+		<p>{{ 'Connecte-toi pour accéder à ton compte et aux annonces.'|trans }}</p>
+
+		{# Google d'abord, puis e-mail et mot de passe #}
+		{% if google_active() %}
+			{{ include('security/_google.html.twig') }}
+			<p class="ou"><span>{{ 'ou'|trans }}</span></p>
+		{% endif %}
+
+		<form method="post">
+			{# message rouge si l'e-mail ou le mot de passe est faux #}
+			{% if error %}
+				<div class="alert alert-danger" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+			{% endif %}
+
+			<div class="form-group">
+				<label for="inputEmail">{{ 'E-mail'|trans }}</label>
+				<input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control" autocomplete="email" required autofocus>
+			</div>
+			<div class="form-group">
+				<label for="inputPassword">{{ 'Mot de passe'|trans }}</label>
+				<input type="password" name="password" id="inputPassword" class="form-control" autocomplete="current-password" required>
+			</div>
+			{# jeton CSRF : prouve que la demande vient bien de ce formulaire #}
+			<input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+			<button class="btn btn-primary" type="submit">{{ 'Se connecter'|trans }}</button>
+		</form>
+
+		<p class="suite">{{ 'Pas encore de compte ? <a href="%lien%">Crée-en un ici</a>.'|trans({'%lien%': path('app_register')})|raw }}</p>
+	</div>
+{% endblock %}

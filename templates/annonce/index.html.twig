@@ -1,0 +1,68 @@
+{#
+	La page des annonces : recherche, catégories, cartes et carte de Paris.
+	Variables envoyées par AnnonceController::index : annonces, categories, totaux,
+	et les filtres en cours : texte, district, category.
+#}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Les annonces'|trans }} - Aide ton voisin{% endblock %}
+
+{% block content %}
+	{% set filtre = category or district or texte %}
+	<div class="titre-annonces">
+		<h1>{{ 'Les annonces'|trans }}</h1>
+		{# role="status" : le nombre de résultats est annoncé par les lecteurs d'écran #}
+		<p class="resultat" role="status">
+			{# deux formes séparées par | : singulier et pluriel, choisies avec %count% #}
+			<strong>{{ annonces ? '%count% annonce|%count% annonces'|trans({'%count%': annonces|length}) : 'Aucune annonce'|trans }}</strong>
+			{% if texte %}{# e : le texte tapé par le visiteur est protégé avant d'être ajouté à la phrase #}{{ 'pour «&nbsp;%texte%&nbsp;»'|trans({'%texte%': texte|e})|raw }}{% endif %}
+			{{ district ? 'à %lieu%'|trans({'%lieu%': arrondissement(district)}) : 'dans tout Paris'|trans }}
+		</p>
+		{% if filtre %}<a href="{{ path('app_annonce_index') }}">{{ 'Effacer les filtres'|trans }}</a>{% endif %}
+	</div>
+
+	{{ include('layout/_recherche.html.twig') }}
+
+	{# Les catégories sont de simples liens : elles marchent sans JavaScript et gardent les autres filtres #}
+	<nav class="puces" aria-label="{{ 'Catégories'|trans }}">
+		<a class="puce" href="{{ path('app_annonce_index', {q: texte ?: null, arrondissement: district}) }}" {% if not category %}aria-current="true"{% endif %}>{{ include('layout/_icone.html.twig', {nom: 'liste'}) }} {{ 'Tout'|trans }}</a>
+		{% for choix in categories %}
+			<a class="puce" href="{{ path('app_annonce_index', {q: texte ?: null, arrondissement: district, categorie: choix.id}) }}" {% if choix == category %}aria-current="true"{% endif %}>
+				{{ include('layout/_icone.html.twig', {nom: icone_categorie(choix)}) }} {{ choix.name|trans({}, 'contenu') }}
+			</a>
+		{% endfor %}
+	</nav>
+
+	<div class="recherche">
+		{# La carte : à droite sur ordinateur ; sur téléphone, on l'ouvre avec le bouton "Carte" #}
+		<aside id="carte" class="plan-cote" aria-label="{{ 'Choisir un arrondissement'|trans }}">
+			<h2>{{ 'Où cherches-tu ?'|trans }}</h2>
+			{{ include('layout/_plan.html.twig') }}
+			<p class="note">{{ "Plus la couleur est foncée, plus il y a d'annonces."|trans }}</p>
+		</aside>
+
+		<div>
+			{% if annonces %}
+				{# data-par-page : app.js montre 12 cartes, puis 12 de plus à chaque clic sur le bouton #}
+				<div class="cartes" data-par-page="12">
+					{% for annonce in annonces %}
+						{{ include('annonce/_carte.html.twig') }}
+					{% endfor %}
+				</div>
+				{# hidden : sans JavaScript, toutes les cartes sont visibles et ce bouton reste caché #}
+				<button type="button" class="btn btn-outline-primary btn-lg voir-plus" hidden>{{ "Voir plus d'annonces"|trans }}</button>
+			{% else %}
+				<div class="vide">
+					<p><strong>{{ 'Personne ne propose encore ce service ici.'|trans }}</strong></p>
+					<p>{{ 'Essaie un arrondissement voisin, ou publie la première annonce.'|trans }}</p>
+					<a class="btn btn-primary" href="{{ path('app_annonce_new') }}">{{ 'Publier une annonce'|trans }}</a>
+				</div>
+			{% endif %}
+		</div>
+	</div>
+
+	{# Téléphone seulement : ouvre et ferme la carte de Paris (voir app.js) #}
+	<button type="button" class="bouton-carte" aria-expanded="false" aria-controls="carte" data-ouvrir="{{ 'Carte'|trans }}" data-fermer="{{ 'Fermer la carte'|trans }}">
+		{{ include('layout/_icone.html.twig', {nom: 'carte', taille: 21}) }} <span>{{ 'Carte'|trans }}</span>
+	</button>
+{% endblock %}

@@ -1,0 +1,36 @@
+{# Une conversation avec un voisin : les messages, puis le formulaire pour répondre #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Conversation avec %prenom%'|trans({'%prenom%': voisin.firstname}) }} - Aide ton voisin{% endblock %}
+
+{% block content %}
+	<div class="texte">
+		<p><a href="{{ path('app_message_index') }}">{{ 'Retour à mes messages'|trans }}</a></p>
+		<h1 class="membre">{{ include('layout/_avatar.html.twig', {membre: voisin}) }} {{ voisin.firstname }}</h1>
+
+		{% if messages %}
+			<ol class="fil">
+				{% for message in messages %}
+					{# envoye : mes messages sont à droite, ceux du voisin à gauche #}
+					{% set envoye = message.sender == app.user %}
+					<li class="{{ envoye ? 'envoye' }}" {% if loop.last %}id="dernier"{% endif %}>
+						{# le titre de l'annonce s'affiche au début, puis seulement quand on change d'annonce #}
+						{% if message.annonce and (loop.first or messages[loop.index0 - 1].annonce != message.annonce) %}
+							<p class="note">{{ 'À propos de :'|trans }} <a href="{{ path('app_annonce_show', {id: message.annonce.id}) }}">{{ message.annonce.title|trans({}, 'contenu') }}</a></p>
+						{% endif %}
+						<p class="bulle"><span class="sr-only">{{ envoye ? 'Toi'|trans : voisin.firstname }} : </span>{{ message.content|trans({}, 'contenu')|nl2br }}</p>
+						<p class="note">
+							<time datetime="{{ message.createdAt|date('c') }}">{{ message.createdAt|date('d/m/Y') }} {{ 'à'|trans }} {{ message.createdAt|date('H:i') }}</time>
+							{%- if envoye and message.readAt %}, {{ 'lu'|trans }}{% endif %}
+						</p>
+					</li>
+				{% endfor %}
+			</ol>
+		{% endif %}
+
+		{% if annonce %}
+			<p>{{ 'À propos de :'|trans }} <a href="{{ path('app_annonce_show', {id: annonce.id}) }}">{{ annonce.title|trans({}, 'contenu') }}</a></p>
+		{% endif %}
+		{{ form(form) }}
+	</div>
+{% endblock %}

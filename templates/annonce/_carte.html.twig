@@ -1,0 +1,34 @@
+{#
+	La carte d'une annonce : accueil, liste des annonces et "Mon compte".
+	Variables : annonce, et niveau (h2 par défaut, h3 quand la carte est sous un titre h2).
+	Toute la carte est cliquable : le lien du titre est étiré par-dessus (voir .carte-titre a::after).
+#}
+{% set balise = niveau|default('h2') %}
+<article class="carte">
+	{% if annonce.photo %}
+		<img class="carte-photo" src="{{ asset('uploads/annonces/' ~ annonce.photo) }}" alt="" width="400" height="300" loading="lazy">
+	{% else %}
+		{# pas de photo : on affiche l'illustration de la catégorie (voir AppExtension.php) #}
+		<img class="carte-photo" src="{{ asset('assets/img/' ~ image_categorie(annonce.category)) }}" alt="" width="400" height="300" loading="lazy">
+	{% endif %}
+	{{ include('annonce/_like.html.twig') }}
+
+	<div class="carte-texte">
+		<p class="carte-infos">
+			{{ include('layout/_plaque.html.twig', {numero: annonce.district}) }}
+			<span>{{ annonce.category.name|trans({}, 'contenu') }}</span>
+		</p>
+		<{{ balise }} class="carte-titre"><a href="{{ path('app_annonce_show', {id: annonce.id}) }}">{{ annonce.title|trans({}, 'contenu') }}</a></{{ balise }}>
+
+		{# un bloc : "Mon compte" le remplace par les boutons Modifier et Supprimer #}
+		{% block pied %}
+			<div class="carte-pied">
+				<span class="membre">{{ include('layout/_avatar.html.twig', {membre: annonce.user}) }} {{ annonce.user.firstname }}</span>
+				{# écrire un message : seulement pour un membre connecté, et pas à soi-même #}
+				{% if app.user and app.user != annonce.user %}
+					<a class="ecrire" href="{{ path('app_message_show', {id: annonce.user.id, annonce: annonce.id}) }}" aria-label="{{ 'Écrire à %prenom%'|trans({'%prenom%': annonce.user.firstname}) }} : {{ annonce.title|trans({}, 'contenu') }}">{{ include('layout/_icone.html.twig', {nom: 'message'}) }}</a>
+				{% endif %}
+			</div>
+		{% endblock %}
+	</div>
+</article>

@@ -1,0 +1,10 @@
+framework:
+    # le site est écrit en français : c'est la langue des textes dans le code
+    default_locale: fr
+    # les langues proposées, dans l'ordre du menu (noms affichés : src/EventListener/LangueListener.php)
+    enabled_locales: ['en', 'es', 'ca', 'fr']
+    translator:
+        default_path: '%kernel.project_dir%/translations'
+        # un texte pas encore traduit s'affiche en français
+        fallbacks:
+            - fr

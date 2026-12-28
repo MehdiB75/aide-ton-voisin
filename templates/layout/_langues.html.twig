@@ -1,0 +1,17 @@
+{#
+	Le menu des langues, dans l'en-tête de toutes les pages.
+	details et summary : le navigateur ouvre et ferme la liste tout seul, sans JavaScript.
+	Chaque lien recharge la même page avec ?lang=... en plus (voir src/EventListener/LangueListener.php).
+#}
+{% set actuelle = app.request.locale %}
+<details class="langues">
+	<summary aria-label="{{ 'Langue'|trans }} : {{ langues()[actuelle] }}">
+		{{ include('layout/_icone.html.twig', {nom: 'globe', taille: 22}) }} {{ actuelle|upper }}
+	</summary>
+	<ul>
+		{% for code, nom in langues() %}
+			{# lang et hreflang : le nom est écrit dans sa propre langue, les lecteurs d'écran le prononcent bien #}
+			<li><a href="?{{ app.request.query.all|merge({lang: code})|url_encode }}" lang="{{ code }}" hreflang="{{ code }}" {% if code == actuelle %}aria-current="true"{% endif %}>{{ nom }}</a></li>
+		{% endfor %}
+	</ul>
+</details>

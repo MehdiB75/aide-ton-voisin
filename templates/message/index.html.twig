@@ -1,0 +1,34 @@
+{# La liste des conversations, une ligne par voisin. Variable : conversations (le dernier message de chacune). #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Mes messages'|trans }} - Aide ton voisin{% endblock %}
+
+{% block content %}
+	<div class="texte">
+		<h1>{{ 'Mes messages'|trans }}</h1>
+		{% if conversations %}
+			<ul class="conversations">
+				{% for message in conversations %}
+					{# envoye : ai-je écrit ce message ? voisin : l'autre personne. nouveau : reçu et pas encore lu. #}
+					{% set envoye = message.sender == app.user %}
+					{% set voisin = envoye ? message.recipient : message.sender %}
+					{% set nouveau = not envoye and not message.readAt %}
+					{# contenu : seuls les messages d'exemple sont traduits (translations/contenu.*.yaml) #}
+					{% set extrait = message.content|trans({}, 'contenu')|u.truncate(80, '...', false) %}
+					<li {% if nouveau %}class="nouveau"{% endif %}>
+						<a href="{{ path('app_message_show', {id: voisin.id, _fragment: 'dernier'}) }}">
+							{{ include('layout/_avatar.html.twig', {membre: voisin}) }}
+							<span class="conversation-texte">
+								<strong>{{ voisin.firstname }}</strong> {% if nouveau %}<span class="pastille">{{ 'Nouveau'|trans }}</span>{% endif %}
+								<span class="extrait">{{ envoye ? 'Toi : %message%'|trans({'%message%': extrait}) : extrait }}</span>
+							</span>
+							<time datetime="{{ message.createdAt|date('c') }}">{{ message.createdAt|date('d/m/Y') }}</time>
+						</a>
+					</li>
+				{% endfor %}
+			</ul>
+		{% else %}
+			<p>{{ 'Tu n\'as pas encore de message. Pour écrire à un voisin, ouvre une de ses <a href="%lien%">annonces</a> et clique sur «&nbsp;Envoyer un message&nbsp;».'|trans({'%lien%': path('app_annonce_index')})|raw }}</p>
+		{% endif %}
+	</div>
+{% endblock %}

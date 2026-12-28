@@ -1,0 +1,4 @@
+{# L'arrondissement, comme sur une plaque de rue parisienne. Variable : numero (de 1 à 20). #}
+{% set lettres = suffixe(numero) %}
+{# le signe º de l'espagnol est déjà en hauteur : pas besoin de <sup> #}
+<span class="plaque">{{ 'Paris'|trans }} {{ numero }}{% if lettres == '.º' %}{{ lettres }}{% else %}<sup>{{ lettres }}</sup>{% endif %}</span>

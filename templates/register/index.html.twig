@@ -1,0 +1,20 @@
+{# L'inscription. Les champs sont décrits dans src/Form/RegisterType.php #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Inscription gratuite'|trans }} - Aide ton voisin{% endblock %}
+{% block description %}{{ "Crée ton compte gratuit sur Aide ton voisin pour proposer un coup de main ou trouver l'aide d'un voisin dans ton arrondissement de Paris."|trans }}{% endblock %}
+
+{% block content %}
+	<div class="formulaire">
+		<h1>{{ 'Inscription'|trans }}</h1>
+		<p>{{ "C'est gratuit, et ça le restera."|trans }}</p>
+		{# avec Google : pas de formulaire à remplir ni de mot de passe à retenir #}
+		{% if google_active() %}
+			{{ include('security/_google.html.twig') }}
+			<p class="ou"><span>{{ 'ou'|trans }}</span></p>
+		{% endif %}
+		<p class="note mb-3">{{ 'Tous les champs sont obligatoires.'|trans }}</p>
+		{{ form(form) }}
+		<p class="suite">{{ 'Déjà membre ? <a href="%lien%">Connecte-toi</a>.'|trans({'%lien%': path('app_login')})|raw }}</p>
+	</div>
+{% endblock %}
