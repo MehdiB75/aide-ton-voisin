@@ -243,6 +243,19 @@ body:has(.sf-toolbarreset:not([style*="none"])) .bouton-carte { bottom: 8.75rem;
 .choix label { flex: 0 0 100%; margin: 0; font-weight: 500; }
 .choix select { flex: 1; min-width: 8rem; }
 
+/* "Bientôt à Barcelone" : l'étiquette en haut de l'accueil, puis la bande avec le plan */
+.bientot { align-self: flex-start; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding: .3rem 1rem; border-radius: 1.4rem; background: var(--ciel-clair); color: var(--noir); font-size: 1rem; font-weight: 600; text-decoration: none; }
+.bientot:hover { background: var(--ciel); color: var(--noir); }
+.barcelone { background: var(--peche-clair); color: var(--noir); }
+.barcelone .container { display: grid; gap: 1.5rem; align-items: center; }
+.barcelone p { max-width: 28rem; margin: 1rem 0 0; font-size: 1.125rem; text-wrap: pretty; }
+.eixample { display: block; width: 100%; height: auto; border-radius: 1.1rem; }
+.eixample path { fill: #F6C3AA; }
+.eixample .bleu { fill: var(--ciel); }
+.eixample .fonce { fill: #DE8967; }
+.eixample .ici { fill: var(--brun); }
+.eixample line { stroke: var(--peche-clair); stroke-width: 30; }
+
 .temoignages { display: grid; gap: 2rem 3rem; margin: 2rem 0; }
 .temoignages figure { margin: 0; }
 .temoignages blockquote { margin: 0 0 .75rem; color: var(--noir); font-size: 1.35rem; line-height: 1.3; font-weight: 500; text-wrap: pretty; }
@@ -456,6 +469,7 @@ button.like:hover { background: var(--peche-clair); }
     .accueil-image { align-self: end; width: 114%; max-width: none; padding-top: 1.75rem; }
     .titre-lien { margin-bottom: 2rem; }
     .quartier .container { grid-template-columns: 1fr 1.7fr; gap: 4rem; }
+    .barcelone .container { grid-template-columns: 1fr 1.35fr; gap: 4rem; }
     .appel .container { padding-right: 6.5rem; }            /* la flèche ne passe pas sur le bouton */
 
     /* annonces : les cartes à gauche, le plan de Paris à droite, qui reste visible */

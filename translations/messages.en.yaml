@@ -72,6 +72,10 @@
 'Et toi, que sais-tu faire ?': 'And you, what are you good at?'
 'Proposer mon aide': 'Offer my help'
 
+# ----- La prochaine ville -----
+'Bientôt à Barcelone': 'Coming soon to Barcelona'
+'Aujourd''hui, Aide ton voisin couvre les 20 arrondissements de Paris. Prochaine étape : les 10 districts de Barcelone.': 'Today, Aide ton voisin covers the 20 districts of Paris. Next stop: the 10 districts of Barcelona.'
+
 # ----- Mode démonstration -----
 'Site de démonstration': 'Demo site'
 'Tout est inventé et remis à zéro chaque nuit. N''écris rien de personnel.': 'Everything is fictional and reset every night. Don''t write anything personal.'

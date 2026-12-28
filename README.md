@@ -2,7 +2,7 @@
 
 **English** · [Español](#español) · [Català](#català) · [Français](#français)
 
-A website where neighbours in Paris help each other for free: lending a drill, looking after a cat, going over a maths lesson. The name means "Help your neighbour". Built with Symfony, first as a final training project in 2023, then modernised in 2026.
+A website where neighbours in Paris help each other for free: lending a drill, looking after a cat, going over a maths lesson. The name means "Help your neighbour". Built with Symfony, first as a final training project in 2023, then modernised in 2026. It covers Paris today, and Barcelona is next.
 
 ![Home page: search bar and illustration of a Paris building](screenshots/home.jpg)
 

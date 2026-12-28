@@ -72,6 +72,10 @@
 'Et toi, que sais-tu faire ?': 'Y a ti, ¿qué se te da bien?'
 'Proposer mon aide': 'Ofrecer mi ayuda'
 
+# ----- La prochaine ville -----
+'Bientôt à Barcelone': 'Muy pronto en Barcelona'
+'Aujourd''hui, Aide ton voisin couvre les 20 arrondissements de Paris. Prochaine étape : les 10 districts de Barcelone.': 'Hoy, Aide ton voisin cubre los 20 distritos de París. Próxima parada: los 10 distritos de Barcelona.'
+
 # ----- Mode démonstration -----
 'Site de démonstration': 'Sitio de demostración'
 'Tout est inventé et remis à zéro chaque nuit. N''écris rien de personnel.': 'Todo es ficticio y se restablece cada noche. No escribas nada personal.'

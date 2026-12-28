@@ -72,6 +72,10 @@
 'Et toi, que sais-tu faire ?': 'I a tu, què se''t dona bé?'
 'Proposer mon aide': 'Ofereix la teva ajuda'
 
+# ----- La prochaine ville -----
+'Bientôt à Barcelone': 'Molt aviat a Barcelona'
+'Aujourd''hui, Aide ton voisin couvre les 20 arrondissements de Paris. Prochaine étape : les 10 districts de Barcelone.': 'Avui, Aide ton voisin cobreix els 20 districtes de París. Propera parada: els 10 districtes de Barcelona.'
+
 # ----- Mode démonstration -----
 'Site de démonstration': 'Lloc de demostració'
 'Tout est inventé et remis à zéro chaque nuit. N''écris rien de personnel.': 'Tot és fictici i es restableix cada nit. No hi escriguis res personal.'

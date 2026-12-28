@@ -1,0 +1,15 @@
+{#
+	Un quartier de Barcelone vu du ciel : les pâtés de maisons carrés, aux coins coupés, de l'Eixample,
+	et l'avenue Diagonal qui les traverse. Un simple décor : aria-hidden le cache aux lecteurs d'écran.
+	Les couleurs sont dans voisins.css (partie 5).
+#}
+<svg class="eixample" viewBox="0 0 880 480" aria-hidden="true">
+	{% for ligne in 0..4 %}
+		{% for colonne in 0..8 %}
+			{# chaque pâté mesure 84 sur 84, avec 16 de rue autour. Quelques-uns changent de couleur, sans hasard. #}
+			{% set teinte = (ligne * 5 + colonne * 3) % 7 %}
+			<path class="{{ ligne == 2 and colonne == 5 ? 'ici' : teinte == 0 ? 'bleu' : teinte == 3 ? 'fonce' }}" transform="translate({{ colonne * 100 - 2 }} {{ ligne * 100 - 2 }})" d="M20 0H64L84 20V64L64 84H20L0 64V20Z"/>
+		{% endfor %}
+	{% endfor %}
+	<line x1="-20" y1="60" x2="900" y2="452"/>
+</svg>

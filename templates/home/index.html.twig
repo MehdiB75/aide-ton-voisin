@@ -27,6 +27,8 @@
 	<section class="accueil">
 		<div class="container">
 			<div class="accueil-texte">
+				{# mène à la partie 4, plus bas #}
+				<a class="bientot" href="#barcelone">{{ 'Bientôt à Barcelone'|trans }} {{ include('layout/_icone.html.twig', {nom: 'fleche', taille: 18}) }}</a>
 				{# nowrap : "as-tu" n'est jamais coupé en deux lignes ; raw : cette traduction contient du HTML #}
 				<h1>{{ 'De quoi <span class="text-nowrap">as-tu</span> besoin ?'|trans|raw }}</h1>
 				<p>{{ 'Tes voisins te donnent un coup de main, gratuitement, dans les 20 arrondissements de Paris.'|trans }}</p>
@@ -84,7 +86,18 @@
 		</div>
 	</section>
 
-	{# ----- 4. Les témoignages ----- #}
+	{# ----- 4. La prochaine ville ----- #}
+	<section class="barcelone" id="barcelone">
+		<div class="container bloc">
+			<div>
+				<h2>{{ 'Bientôt à Barcelone'|trans }}</h2>
+				<p>{{ "Aujourd'hui, Aide ton voisin couvre les 20 arrondissements de Paris. Prochaine étape : les 10 districts de Barcelone."|trans }}</p>
+			</div>
+			{{ include('layout/_barcelone.html.twig') }}
+		</div>
+	</section>
+
+	{# ----- 5. Les témoignages ----- #}
 	<section class="container bloc">
 		<h2>{{ 'Ils se sont donné un coup de main'|trans }}</h2>
 		<div class="temoignages">
@@ -103,7 +116,7 @@
 		<p class="note">{{ "Témoignages d'exemple, prénoms fictifs."|trans }}</p>
 	</section>
 
-	{# ----- 5. L'appel à publier. Un visiteur commence par s'inscrire. ----- #}
+	{# ----- 6. L'appel à publier. Un visiteur commence par s'inscrire. ----- #}
 	<section class="appel">
 		<div class="container">
 			<h2>{{ 'Et toi, que sais-tu faire ?'|trans }}</h2>
