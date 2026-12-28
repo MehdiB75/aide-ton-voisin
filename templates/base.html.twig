@@ -12,7 +12,8 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<meta name="description" content="{% block description %}{{ "Aide ton voisin : l'entraide 100 % gratuite entre voisins parisiens. Devoirs, petits travaux, prêt de matériel, garde d'animaux..."|trans }}{% endblock %}">
-		{% if publique %}
+		{# une démo n'a rien à faire dans Google : ses annonces sont inventées #}
+		{% if publique and not demo_active() %}
 			{# adresse officielle de la page, sans autre paramètre que la langue #}
 			{% set officielle = url(route, app.request.query.has('lang') ? {lang: app.request.locale} : {}) %}
 			<link rel="canonical" href="{{ officielle }}">

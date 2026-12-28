@@ -12,9 +12,11 @@
 	<div class="texte">
 		<h1>{{ 'Mentions légales'|trans }}</h1>
 		<p>{{ 'Aide ton voisin est un projet d\'études réalisé par BCHINI Mehdi. Le site n\'a aucun but commercial.'|trans|raw }}</p>
-		{# À COMPLÉTER avant une mise en ligne : nom et adresse de l'hébergeur #}
+		{# HEBERGEUR se règle dans .env.local ; rien ne s'affiche s'il est vide #}
+		{% if hebergeur %}<p>{{ 'Hébergeur : %hebergeur%.'|trans({'%hebergeur%': hebergeur}) }}</p>{% endif %}
 
 		<h2 id="donnees">{{ 'Données personnelles'|trans }}</h2>
+		{% if demo_active() %}<p>{{ 'Ceci est un site de démonstration : les comptes créés, leurs annonces, leurs photos et leurs messages sont effacés chaque nuit.'|trans }}</p>{% endif %}
 		<p>{{ 'À l\'inscription, le site enregistre ton prénom, ton nom, ton e-mail et ton mot de passe, qui est chiffré. Ton e-mail n\'est jamais montré aux autres membres : les échanges passent par la messagerie du site. Les quatre dernières annonces apparaissent aussi sur l\'accueil, ouvert à tous : on y voit le titre, la catégorie, l\'arrondissement et la photo de l\'annonce, avec le prénom et la photo de profil de son auteur.'|trans|raw }}</p>
 		<p>{{ 'Tu peux ajouter une photo de profil et une photo par annonce : elles sont visibles par les membres, et sur l\'accueil pour les quatre dernières annonces. Tu peux les retirer à tout moment. Les informations cachées dans la photo, comme le lieu de prise de vue, sont effacées. Tes messages privés sont affichés seulement à toi et à ton correspondant. Tes «&nbsp;j\'aime&nbsp;» apparaissent sous forme de total, sans ton nom.'|trans|raw }}</p>
 		<p>{{ 'Ces informations servent uniquement à faire fonctionner le site. Tu peux demander leur correction ou leur suppression depuis la page <a href="%lien%">Contact</a>.'|trans({'%lien%': path('app_contact')})|raw }}</p>

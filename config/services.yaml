@@ -17,6 +17,11 @@ parameters:
     # Mode démonstration, éteint par défaut. Pour l'allumer : DEMO_ACTIVE=1 dans .env.local (voir LISEZMOI.md)
     env(DEMO_ACTIVE): '0'
 
+    # Chez un hébergeur (écrits dans .env.local par bin/mise-en-ligne.php)
+    # le serveur qui transmet les visites au site, et l'hébergeur à nommer dans les mentions légales
+    env(TRUSTED_PROXIES): ''
+    env(HEBERGEUR): ''
+
 services:
     # default configuration for services in *this* file
     _defaults:

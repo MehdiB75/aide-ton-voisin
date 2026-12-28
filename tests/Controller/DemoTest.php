@@ -178,6 +178,22 @@ class DemoTest extends WebTestCase
         $this->assertCount(8, $this->em()->getRepository(Message::class)->findAll());
     }
 
+    public function testLaDemoNEnvoiePasDEmailEtResteHorsDeGoogle(): void
+    {
+        $this->allumer();
+        $crawler = $this->client->request('GET', '/contact');
+        $this->assertSelectorExists('meta[name="robots"][content="noindex"]');
+        $form = $crawler->filter('.formulaire form')->form();
+        $this->client->submit($form, [
+            'contact[firstname]' => 'Nina', 'contact[lastname]' => 'Exemple',
+            'contact[email]' => 'nina@example.com', 'contact[content]' => 'Bonjour',
+        ]);
+        $this->assertResponseRedirects('/contact', 303);
+        $this->assertEmailCount(0);
+        $this->client->followRedirect();
+        $this->assertSelectorTextContains('.alert-warning', 'pas été envoyé');
+    }
+
     public function testNommerAdmin(): void
     {
         $this->assertSame(0, $this->commande('app:nommer-admin', ['email' => 'visiteur@test.fr']));

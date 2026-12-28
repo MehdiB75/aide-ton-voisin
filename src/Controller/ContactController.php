@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Form\ContactType;
+use App\Service\Demo;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
@@ -20,7 +21,7 @@ class ContactController extends AbstractController
     /**
      * @Route("/contact", name="app_contact")
      */
-    public function index(Request $request, MailerInterface $mailer, string $contactEmail): Response
+    public function index(Request $request, MailerInterface $mailer, string $contactEmail, Demo $demo): Response
     {
         // crée le formulaire décrit dans ContactType, puis lit ce que le visiteur a envoyé
         $form = $this->createForm(ContactType::class);
@@ -28,6 +29,13 @@ class ContactController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) 
         {
+            // la démo n'envoie aucun e-mail : on le dit plutôt que de faire semblant
+            if ($demo->estActive()) {
+                $this->addFlash('warning', 'Ceci est une démo : ton message n\'a pas été envoyé.');
+
+                return $this->redirectToRoute('app_contact', [], Response::HTTP_SEE_OTHER);
+            }
+
             // un tableau : ['firstname' => ..., 'email' => ..., 'content' => ...]
             $data = $form->getData();
 

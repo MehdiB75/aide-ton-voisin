@@ -4,6 +4,10 @@ framework:
     #csrf_protection: true
     http_method_override: false
 
+    # l'hébergeur reçoit les visites en https : on croit seulement ce qu'il dit du protocole
+    trusted_proxies: '%env(TRUSTED_PROXIES)%'
+    trusted_headers: ['x-forwarded-proto']
+
     # Enables session support. Note that the session will ONLY be started if you read or write from it.
     # Remove or comment this section to explicitly disable session support.
     session:

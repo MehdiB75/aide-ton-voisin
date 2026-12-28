@@ -51,7 +51,7 @@ DEMO_ACTIVE=1
 
 puis lancer `php bin/console cache:clear`. Le bouton apparaît sur l'accueil et la page de connexion, avec un bandeau « Site de démonstration » en haut de chaque page. Le mot de passe des comptes partagés ne peut pas être changé.
 
-Sur le site en ligne, dans cet ordre :
+Sur le site en ligne, le plus simple est de lancer `php bin/mise-en-ligne.php` en SSH : le script demande les réglages de la base, installe le site et remplit la démo. Pour une mise à jour : `git pull`, puis le même script. Il reste alors les étapes 2 et 3. À la main, dans cet ordre :
 
 1. Remplir le site : `php bin/console app:donnees-demo`. Les membres fictifs reçoivent un mot de passe au hasard, et aucun administrateur fictif n'est créé : `voisins2023` n'y marche pas.
 2. S'inscrire sur le site avec sa propre adresse, puis se donner l'administration : `php bin/console app:nommer-admin adresse@exemple.fr`
@@ -121,7 +121,7 @@ La base de test, `voisins_test`, est effacée à chaque lancement. La base du si
 - Menu en bas de l'écran sur téléphone (`templates/layout/_menu_mobile.html.twig`).
 - Une annonce sans photo affiche l'illustration de sa catégorie.
 - Site et administration en quatre langues, page de mentions légales, pages d'erreur.
-- Commande de données fictives et 57 tests automatisés.
+- Commande de données fictives et 58 tests automatisés.
 
 **Supprimé, car inutilisé ou en double**
 - `AdminController` et `CategoryType` (remplacés par EasyAdmin), `UserController`, `Annonce1Type`, les modèles Twig liés et les fichiers Docker.
@@ -206,7 +206,7 @@ Le site existe en anglais, espagnol, catalan et français. Il s'ouvre dans la la
 - PHP doit avoir les extensions `gd` et `exif`, avec `upload_max_filesize` à 8 Mo ou plus.
 - Les photos sont dans un dossier public : une personne qui connaît leur adresse exacte peut les ouvrir sans compte.
 - Dans `.env.local` : `APP_ENV=prod`, un `APP_SECRET` au hasard, la base de données et le `MAILER_DSN` de l'hébergeur.
-- Compléter l'hébergeur dans `templates/legal.html.twig`.
+- Ajouter `HEBERGEUR="nom et adresse"` dans `.env.local` : il s'affiche dans les mentions légales.
 - Vérifier l'adresse `contact_email` dans `config/services.yaml`.
 - Le dossier à publier est `public`.
 
